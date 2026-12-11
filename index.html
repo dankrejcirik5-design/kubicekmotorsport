@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="cs" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUBÍČEK MOTORSPORT | Tým Bombardáci</title>
+    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombardáci. Představení projektu, možnosti spolupráce a podpora přes crowdfunding.">
+    
+    <!-- Google Fonts: Chakra Petch & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Ikony -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#08080a',
+                            900: '#0b0b0e',
+                            800: '#141419',
+                            700: '#1c1d24',
+                        },
+                        racing: {
+                            orange: '#ff4d00',
+                            orangeHover: '#e04400',
+                            yellow: '#facc15',
+                            blue: '#1d4ed8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Jemná karbonová mřížka na pozadí */
+        .bg-carbon-grid {
+            background-color: #0b0b0e;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        /* Zkosené závodní rohy tlačítek */
+        .clip-racing {
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+        }
+    </style>
+</head>
+<body class="bg-carbon-grid text-gray-200 font-sans antialiased selection:bg-racing-orange selection:text-white overflow-x-hidden">
+
+    <!-- =========================================================================
+         1. ÚVODNÍ SEKCE (HERO) — FIRSTLOOK NA JEDNU OBRAZOVKU + HLAVNÍ FOTKA 5.jpg
+         ========================================================================= -->
+    <section id="top" class="relative min-h-[85vh] flex items-center pt-24 pb-12 lg:pt-28 lg:pb-16 overflow-hidden">
+        <!-- Jemná barevná záře v pozadí -->
+        <div class="absolute top-24 right-0 w-96 h-96 bg-racing-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                
+                <!-- Levý sloupec: Texty a tlačítka -->
+                <div class="lg:col-span-6 space-y-5">
+                    <div class="inline-flex items-center space-x-2.5 bg-carbon-800 border border-white/10 px-4 py-1.5 rounded-full">
+                        <span class="w-2 h-2 rounded-full bg-racing-orange animate-pulse"></span>
+                        <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-gray-300">
+                            Studentský okruhový projekt
+                        </span>
+                    </div>
+
+                    <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-white uppercase tracking-tight leading-[1.06]">
+                        KUBÍČEK <span class="text-racing-orange">MOTORSPORT</span>
+                        <span class="block text-xl sm:text-2xl lg:text-3xl text-gray-300 mt-2 tracking-wide">
+                            — TÝM BOMBARDÁCI
+                        </span>
+                    </h1>
+
+                    <p class="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-xl">
+                        Jsme parta studentů a nadšenců do motorsportu, která vlastníma rukama staví závodní speciál a vyráží na vytrvalostní okruhové závody. Spojujeme poctivou práci v dílně, týmového ducha a radost z rychlosti.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                        <!-- HLAVNÍ TLAČÍTKO NA CROWDFUNDING -->
+                        <a href="#podpora-kontakt" class="clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-3.5 transition text-center shadow-lg shadow-racing-orange/25">
+                            <i class="fa-solid fa-flag-checkered mr-2"></i>Podpořit projekt (Crowdfunding)
+                        </a>
+                        <a href="#co-nabizime" class="clip-racing bg-carbon-800 hover:bg-carbon-700 border border-white/15 text-white font-display font-semibold text-sm uppercase tracking-wider px-7 py-3.5 transition text-center">
+                            Staňte se partnerem
+                        </a>
+                    </div>
+
+                    <!-- Rychlé hodnoty bez jakýchkoliv technických údajů o motoru -->
+                    <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
+                        <div>
+                            <div class="font-display font-bold text-lg sm:text-2xl text-white">100 %</div>
+                            <div class="text-xs text-gray-400 mt-0.5">Vlastní stavba & servis</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-lg sm:text-2xl text-racing-orange">OKRUHY</div>
+                            <div class="text-xs text-gray-400 mt-0.5">Vytrvalostní závody</div>
+                        </div>
+                        <div>
+                            <div class="font-display font-bold text-lg sm:text-2xl text-white">PARTA</div>
+                            <div class="text-xs text-gray-400 mt-0.5">Tým Bombardáci</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pravý sloupec: Hlavní fotka 5.jpg (auto s výrazným polepem v depu) -->
+                <div class="lg:col-span-6">
+                    <div onclick="openLightbox(4)" class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-2xl cursor-pointer group">
+                        <img src="5.jpg"
+                             data-num="5"
+                             onerror="handleImgFallback(this)"
+                             alt="Kubíček Motorsport - Tým Bombardáci v depu"
+                             class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         2. O PROJEKTU / KDO JSME — KOLÁŽ 3 SJEDNOCENÝCH FOTEK (9.jpg, 3.jpg, 4.jpg)
+         ========================================================================= -->
+    <section id="o-projektu" class="py-20 lg:py-28 bg-carbon-800/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                
+                <!-- Levá strana: Přehledná koláž se sjednocenými poměry stran bez popisků -->
+                <div class="lg:col-span-6 order-2 lg:order-1 space-y-4">
+                    <!-- Horní široká fotka: 9.jpg (auto v zatáčce na okruhu) -->
+                    <div onclick="openLightbox(8)" class="aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                        <img src="9.jpg"
+                             data-num="9"
+                             onerror="handleImgFallback(this)"
+                             alt="Průjezd zatáčkou na okruhu"
+                             class="w-full h-full object-cover object-[center_58%] group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <!-- Dvě spodní fotky vedle sebe: 3.jpg (tým s vlekem) a 4.jpg (boxy seshora) -->
+                    <div class="grid grid-cols-2 gap-4">
+                        <div onclick="openLightbox(2)" class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                            <img src="3.jpg"
+                                 data-num="3"
+                                 onerror="handleImgFallback(this)"
+                                 alt="Tým s vlekem a doprovodným vozem"
+                                 class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                        </div>
+
+                        <div onclick="openLightbox(3)" class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                            <img src="4.jpg"
+                                 data-num="4"
+                                 onerror="handleImgFallback(this)"
+                                 alt="Týmový servis v boxech"
+                                 class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pravá strana: Autentický příběh týmu -->
+                <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 min-w-0">
+                    <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em] block">
+                        O projektu • Kdo jsme
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white uppercase leading-tight break-words">
+                        Studentské nadšení, poctivá garážová práce a ostré okruhy
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                        <strong>Kubíček Motorsport</strong> je naše zastřešující závodní stáj, pod kterou působí vytrvalostní tým <strong>Bombardáci</strong>. Celý projekt vznikl z čirého nadšení party studentů, kteří se rozhodli nesedět jen u monitorů, ale postavit si vlastní okruhový speciál a vyrazit na trať.
+                    </p>
+                    <p class="text-gray-400 leading-relaxed">
+                        Veškerou přípravu vozu, podvozek, bezpečnostní prvky, polepy i kompletní servis v boxech během závodních víkendů si zajišťujeme sami. Každý kilometr na okruhu je pro nás obrovskou školou techniky, organizace i týmové spolupráce.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                        <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-wrench"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-white uppercase">Vlastní zázemí</h3>
+                                <p class="text-xs text-gray-400 mt-1">Od přípravy v dílně až po rychlé opravy v boxové uličce.</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
+                            <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-users"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-sm text-white uppercase">Silná komunita</h3>
+                                <p class="text-xs text-gray-400 mt-1">Sdílíme naši cestu, úspěchy i nezdary autenticky s fanoušky.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         3. CO NABÍZÍME PARTNERŮM & JAK FUNGUJE PODPORA (BEZ CENÍKŮ)
+         ========================================================================= -->
+    <section id="co-nabizime" class="py-20 lg:py-28 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-14">
+                <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                    Co nabízíme partnerům
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                    Propojte svou značku s energií motorsportu
+                </h2>
+                <p class="text-gray-400 mt-3 text-base sm:text-lg">
+                    Hledáme partnery, fanoušky a firmy, kteří chtějí podpořit mladou generaci techniků a závodníků. Na oplátku nabízíme viditelnou a autentickou prezentaci na okruzích i v online prostoru.
+                </p>
+            </div>
+
+            <!-- 4 přehledné karty benefitů -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Karta 1 -->
+                <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-car-side"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                        Logo na závodním voze
+                    </h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Umístění vašeho loga na karoserii nebo čelní okno našeho speciálu. Vaše značka bude vidět přímo na trati, v depu i na všech fotkách ze závodů.
+                    </p>
+                </div>
+
+                <!-- Karta 2 -->
+                <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-video"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                        Sociální sítě & videa
+                    </h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Pravidelné zmínky, označení a představení partnerů v našich příspěvcích, sestřizích ze závodních víkendů a zákulisních videích z dílny.
+                    </p>
+                </div>
+
+                <!-- Karta 3 -->
+                <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                        Zážitky v depu & spolujízda
+                    </h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Možnost nahlédnout přímo do našeho zázemí během závodního dne, zažít atmosféru v boxech nebo se svézt na místě spolujezdce při testování.
+                    </p>
+                </div>
+
+                <!-- Karta 4 -->
+                <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                    <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                        <i class="fa-solid fa-handshake"></i>
+                    </div>
+                    <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                        Studentská komunita
+                    </h3>
+                    <p class="text-sm text-gray-400 leading-relaxed">
+                        Přímé propojení vaší firmy s aktivními studenty technických oborů, prezentace na našem webu i možnost přistavení vozu na vaše firemní akce.
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Informační pruh o fungování podpory přes Crowdfunding -->
+            <div class="mt-10 bg-carbon-800/90 border border-white/10 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                <div class="flex items-start space-x-4">
+                    <div class="w-11 h-11 rounded-xl bg-racing-yellow/15 text-racing-yellow flex items-center justify-center shrink-0 mt-0.5">
+                        <i class="fa-solid fa-circle-info text-lg"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-display font-bold text-lg text-white uppercase">
+                            Jak nás můžete podpořit?
+                        </h3>
+                        <p class="text-sm sm:text-base text-gray-300 mt-1 max-w-3xl">
+                            Veškerá veřejná podpora a výběr konkrétních odměn (od samolepek až po místo na kapotě) probíhá přehledně a transparentně přes naši <strong>crowdfundingovou kampaň</strong>. Pro větší firemní partnery nebo materiální spolupráci jsme kdykoliv k dispozici i napřímo.
+                        </p>
+                    </div>
+                </div>
+                <a href="#podpora-kontakt" class="shrink-0 clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-6 py-3.5 transition">
+                    Přejít na podporu ➔
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         4. FOTOGALERIE Z OKRUHŮ A DEPA (SJEDNOCENÁ MŘÍŽKA 4:3 S INTELIGENTNÍM OŘEZEM)
+         ========================================================================= -->
+    <section id="galerie" class="py-20 lg:py-28 bg-carbon-800/50 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                        Fotogalerie
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                        Náš tým v akci
+                    </h2>
+                </div>
+                <p class="text-sm text-gray-400">
+                    Kliknutím na fotografii otevřete celý snímek v plném rozlišení.
+                </p>
+            </div>
+
+            <!-- Sjednocená 3-sloupcová mřížka (aspect-[4/3]) s individuálním vycentrováním každé fotky -->
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                
+                <!-- Foto 1 (portrétní fotka v rychlosti -> zaměřeno na spodních 78 %, ořezané bílé nebe) -->
+                <div onclick="openLightbox(0)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="1.jpg" data-num="1" onerror="handleImgFallback(this)" alt="Fotografie 1" class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 2 (auto s barevným polepem z boku) -->
+                <div onclick="openLightbox(1)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="2.jpg" data-num="2" onerror="handleImgFallback(this)" alt="Fotografie 2" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 3 (tým s vlekem a dodávkou u ORLEN z dálky) -->
+                <div onclick="openLightbox(2)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="3.jpg" data-num="3" onerror="handleImgFallback(this)" alt="Fotografie 3" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 4 (pohled seshora na servis v boxech) -->
+                <div onclick="openLightbox(3)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="4.jpg" data-num="4" onerror="handleImgFallback(this)" alt="Fotografie 4" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 5 (auto s barevným polepem v depu) -->
+                <div onclick="openLightbox(4)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="5.jpg" data-num="5" onerror="handleImgFallback(this)" alt="Fotografie 5" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 6 (portrétní fotka týmu na vleku -> zaměřeno na spodních 68 %, ořezané nebe nahoře) -->
+                <div onclick="openLightbox(5)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="6.jpg" data-num="6" onerror="handleImgFallback(this)" alt="Fotografie 6" class="w-full h-full object-cover object-[center_68%] group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 7 (auto na vleku v noci na sněhu) -->
+                <div onclick="openLightbox(6)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="7.jpg" data-num="7" onerror="handleImgFallback(this)" alt="Fotografie 7" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 8 (tým u otevřené kapoty v depu) -->
+                <div onclick="openLightbox(7)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="8.jpg" data-num="8" onerror="handleImgFallback(this)" alt="Fotografie 8" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+                <!-- Foto 9 (BMW v zatáčce na okruhu -> zaměřeno na center_58%) -->
+                <div onclick="openLightbox(8)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                    <img src="9.jpg" data-num="9" onerror="handleImgFallback(this)" alt="Fotografie 9" class="w-full h-full object-cover object-[center_58%] group-hover:scale-[1.03] transition duration-500">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         5. CROWDFUNDING & KONTAKT NA TÝM (BEZ SLOŽITÉHO FORMULÁŘE)
+         ========================================================================= -->
+    <section id="podpora-kontakt" class="py-20 lg:py-28 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- Levá karta: Hlavní výzva na Crowdfunding -->
+                <div class="lg:col-span-7 bg-gradient-to-br from-carbon-800 via-carbon-800 to-carbon-900 border-2 border-racing-orange rounded-2xl p-8 sm:p-10 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-racing-orange/10">
+                    <div class="absolute -right-12 -top-12 w-48 h-48 bg-racing-orange/15 rounded-full blur-2xl pointer-events-none"></div>
+
+                    <div class="space-y-5 relative z-10">
+                        <span class="inline-block bg-racing-orange/15 text-racing-orange font-display font-bold text-xs uppercase tracking-[0.2em] px-3.5 py-1.5 rounded-full">
+                            Veřejná sbírka & Odměny
+                        </span>
+
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase leading-tight">
+                            Podpořte Kubíček Motorsport v crowdfundingové kampani
+                        </h2>
+
+                        <p class="text-gray-300 text-base leading-relaxed">
+                            Připravili jsme přehlednou kampaň, kde nás může podpořit každý — od fanoušků až po firmy. Vyberete si přesně takovou formu podpory a odměny, která vám dává smysl (týmový merch, vaše jméno či logo na autě nebo zážitek přímo na okruhu).
+                        </p>
+
+                        <ul class="space-y-2.5 text-sm text-gray-300 pt-2">
+                            <li class="flex items-center space-x-2.5">
+                                <i class="fa-solid fa-check text-racing-orange"></i>
+                                <span>Transparentní podpora provozu, pneumatik a startovného</span>
+                            </li>
+                            <li class="flex items-center space-x-2.5">
+                                <i class="fa-solid fa-check text-racing-orange"></i>
+                                <span>Jasně dané odměny a reklamní plochy pro podporovatele</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="pt-8 relative z-10">
+                        <!-- ZDE DOPLŇTE ODKAZ NA VAŠI CROWDFUNDINGOVOU STRÁNKU (např. https://www.hithit.cz/... nebo https://donio.cz/...) -->
+                        <a href="https://www.donio.cz/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full sm:w-auto clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-sm sm:text-base uppercase tracking-wider px-8 py-4 transition shadow-lg shadow-racing-orange/25">
+                            <span>Otevřít crowdfundingovou kampaň</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square ml-2.5"></i>
+                        </a>
+                        <p class="text-xs text-gray-500 mt-3">
+                            * Odkaz vás přesměruje na naši oficiální kampaň.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pravá karta: Přímý kontakt pro partnery a média -->
+                <div class="lg:col-span-5 bg-carbon-800 border border-white/10 rounded-2xl p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                    <div>
+                        <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                            Kontakt na tým
+                        </span>
+                        <h3 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase mt-2">
+                            Individuální domluva
+                        </h3>
+                        <p class="text-sm text-gray-400 mt-3 leading-relaxed">
+                            Chcete s námi probrat větší partnerství, materiální pomoc nebo se jen na cokoliv zeptat? Ozvěte se nám přímo.
+                        </p>
+
+                        <div class="space-y-3.5 mt-6">
+                            <!-- E-mail s kopírováním -->
+                            <div class="bg-carbon-900 border border-white/10 rounded-xl p-4 flex items-center justify-between gap-2">
+                                <div class="flex items-center space-x-3 min-w-0">
+                                    <div class="w-10 h-10 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0">
+                                        <i class="fa-solid fa-envelope"></i>
+                                    </div>
+                                    <div class="truncate">
+                                        <div class="text-[11px] text-gray-400 uppercase tracking-wider">E-mail</div>
+                                        <!-- ZDE UPRAVTE VÁŠ E-MAIL -->
+                                        <a href="mailto:info@kubicekmotorsport.cz" id="team-email" class="text-sm font-medium text-white hover:text-racing-orange transition truncate block">
+                                            info@kubicekmotorsport.cz
+                                        </a>
+                                    </div>
+                                </div>
+                                <button type="button" onclick="copyEmail()" id="copy-btn" class="shrink-0 px-3 py-2 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs font-medium text-gray-300 transition">
+                                    <i class="fa-regular fa-copy mr-1"></i> Kopírovat
+                                </button>
+                            </div>
+
+                            <!-- Telefon -->
+                            <!-- ZDE UPRAVTE VÁŠ TELEFON -->
+                            <a href="tel:+420777000000" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/50 rounded-xl p-4 flex items-center space-x-3 transition">
+                                <div class="w-10 h-10 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0">
+                                    <i class="fa-solid fa-phone"></i>
+                                </div>
+                                <div>
+                                    <div class="text-[11px] text-gray-400 uppercase tracking-wider">Telefon</div>
+                                    <div class="text-sm font-medium text-white">+420 777 000 000</div>
+                                </div>
+                            </a>
+
+                            <!-- Sociální sítě -->
+                            <div class="grid grid-cols-2 gap-3 pt-1">
+                                <!-- ZDE DOPLŇTE ODKAZ NA INSTAGRAM -->
+                                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/50 rounded-xl p-3.5 flex items-center justify-center space-x-2.5 text-sm font-medium text-white transition">
+                                    <i class="fa-brands fa-instagram text-racing-orange text-lg"></i>
+                                    <span>Instagram</span>
+                                </a>
+                                <!-- ZDE DOPLŇTE ODKAZ NA FACEBOOK / TIKTOK -->
+                                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/50 rounded-xl p-3.5 flex items-center justify-center space-x-2.5 text-sm font-medium text-white transition">
+                                    <i class="fa-brands fa-facebook text-racing-orange text-lg"></i>
+                                    <span>Facebook</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-white/10 text-xs text-gray-500">
+                        Stáj: <strong class="text-gray-300">Kubíček Motorsport</strong> • Tým: <strong class="text-gray-300">Bombardáci</strong>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         PATIČKA
+         ========================================================================= -->
+    <footer class="border-t border-white/10 py-8 bg-carbon-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 bg-racing-orange inline-block transform -skew-x-12"></span>
+                <span class="font-display font-bold text-white tracking-wider">KUBÍČEK <span class="text-racing-orange">MOTORSPORT</span></span>
+                <span>— Tým Bombardáci</span>
+            </div>
+            <div>
+                &copy; 2026 Kubíček Motorsport. Všechna práva vyhrazena.
+            </div>
+        </div>
+    </footer>
+
+    <!-- =========================================================================
+         LIGHTBOX MODÁLNÍ OKNO PRO GALERII
+         ========================================================================= -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-carbon-800 border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Zavřít náhled" class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-carbon-900/90 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <button onclick="changeLightboxImage(-1)" aria-label="Předchozí fotka" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-carbon-900/85 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="changeLightboxImage(1)" aria-label="Další fotka" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-carbon-900/85 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="bg-black flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Detail fotografie" class="max-h-[82vh] w-auto object-contain">
+            </div>
+
+            <div class="p-3 sm:px-6 flex items-center justify-between bg-carbon-800 border-t border-white/10">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-gray-400">Kubíček Motorsport — Tým Bombardáci</span>
+                <span id="lightbox-counter" class="text-xs text-gray-300 font-display font-semibold">1 / 9</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         JAVASCRIPT LOGIKA
+         ========================================================================= -->
+    <script>
+        // 1. AUTOMATICKÝ FALLBACK PRO FOTKY (1.jpg -> 1.jpeg -> zástupný obrázek)
+        function handleImgFallback(imgEl) {
+            const num = imgEl.getAttribute('data-num');
+            const stage = imgEl.getAttribute('data-fallback-stage') || '0';
+
+            if (stage === '0' && num) {
+                imgEl.setAttribute('data-fallback-stage', '1');
+                imgEl.src = `${num}.jpeg`;
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = `https://placehold.co/900x650/141419/ff4d00?text=Kubicek+Motorsport+(Foto+${num || ''})`;
+            }
+        }
+
+        // 2. MOBILNÍ NAVIGACE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        mobileNavLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // 3. LIGHTBOX GALERIE
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+        let currentImageIndex = 0;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightboxImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const card = galleryItems[currentImageIndex];
+            const img = card.querySelector('img');
+
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-counter').textContent = `${currentImageIndex + 1} / ${galleryItems.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+        });
+
+        // 4. KOPÍROVÁNÍ E-MAILU DO SCHRÁNKY
+        function copyEmail() {
+            const emailText = document.getElementById('team-email').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('copy-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400 mr-1"></i> Zkopírováno';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
