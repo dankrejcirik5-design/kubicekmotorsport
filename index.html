@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KUBÍČEK MOTORSPORT | Tým Bombarďáci</title>
-    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombarďáci. Představení projektu, možnosti spolupráce a podpora.">
+    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombarďáci. Cesta z malé garáže přes Gumbalkan GP a Amater Endurance Cup až na 24h Nürburgring.">
     
     <!-- Google Fonts: Chakra Petch & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -93,6 +93,9 @@
                 <button type="button" onclick="openSubpage('home')" data-nav="home" class="nav-tab px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-white bg-white/10 transition">
                     Úvod & O nás
                 </button>
+                <button type="button" onclick="openSubpage('home', 'nase-cesta')" class="px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition">
+                    Cíl: 24h Nürburgring
+                </button>
                 <button type="button" onclick="openSubpage('home', 'co-nabizime')" class="px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition">
                     Partnerství
                 </button>
@@ -122,6 +125,7 @@
         <!-- Mobilní rozbalovací menu -->
         <div id="mobile-menu" class="hidden md:hidden bg-carbon-900 border-b border-white/10 px-4 py-4 space-y-2">
             <button type="button" onclick="openSubpage('home')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-white bg-white/5">Úvod & O nás</button>
+            <button type="button" onclick="openSubpage('home', 'nase-cesta')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Naše cesta (24h Nürburgring)</button>
             <button type="button" onclick="openSubpage('home', 'co-nabizime')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Co nabízíme partnerům</button>
             <button type="button" onclick="openSubpage('podpora')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-racing-orange">Podpořit nás & Svezení</button>
             <button type="button" onclick="openSubpage('kontakt')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Kontakt</button>
@@ -132,7 +136,7 @@
     <main class="flex-1">
 
         <!-- =========================================================================
-             PODSTRÁNKA 1: HLAVNÍ STRÁNKA (HERO + O PROJEKTU + CO NABÍZÍME)
+             PODSTRÁNKA 1: HLAVNÍ STRÁNKA (HERO + O PROJEKTU + CESTA & PROČ PODPOŘIT + PARTNERSTVÍ)
              ========================================================================= -->
         <div id="page-home" class="subpage active">
             
@@ -149,7 +153,7 @@
                             <div class="inline-flex items-center space-x-2.5 bg-carbon-800 border border-white/10 px-4 py-1.5 rounded-full">
                                 <span class="w-2 h-2 rounded-full bg-racing-orange animate-pulse"></span>
                                 <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-gray-300">
-                                    Studentský okruhový projekt
+                                    Z malé garáže až na Nordschleife
                                 </span>
                             </div>
 
@@ -161,7 +165,7 @@
                             </h1>
 
                             <p class="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-xl">
-                                Jsme parta studentů a nadšenců do motorsportu, která vlastníma rukama staví závodní speciál a vyráží na vytrvalostní okruhové závody. Spojujeme poctivou práci v dílně, týmového ducha a radost z rychlosti.
+                                Jsme parta studentů, která staví vytrvalostní závodní auto v jedné malé garáži se základním nářadím. Začínáme v <strong>Gumbalkan GP</strong>, ale náš plán je jasný: posouvat se každý rok výš až na start legendární <strong>24hodinovky na Nürburgringu</strong>.
                             </p>
 
                             <!-- Dvě hlavní lákadla vedle sebe -->
@@ -176,16 +180,16 @@
 
                             <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
                                 <div>
-                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">100 %</div>
-                                    <div class="text-xs text-gray-400 mt-0.5">Vlastní stavba & servis</div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">2027</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">8–10 závodů Gumbalkan GP</div>
                                 </div>
                                 <div>
-                                    <div class="font-display font-bold text-lg sm:text-2xl text-racing-orange">OKRUHY</div>
-                                    <div class="text-xs text-gray-400 mt-0.5">Vytrvalostní závody</div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-racing-orange">2028</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">Amater Endurance Cup</div>
                                 </div>
                                 <div>
-                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">PARTA</div>
-                                    <div class="text-xs text-gray-400 mt-0.5">Tým Bombarďáci</div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">HLAVNÍ CÍL</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">24h Nürburgring</div>
                                 </div>
                             </div>
                         </div>
@@ -205,7 +209,7 @@
                 </div>
             </section>
 
-            <!-- 2. O PROJEKTU / KDO JSME -->
+            <!-- 2. O PROJEKTU / NA CO POTŘEBUJEME PENÍZE -->
             <section id="o-projektu" class="py-20 lg:py-28 bg-carbon-800/50 border-t border-white/5">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
@@ -240,36 +244,36 @@
 
                         <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 min-w-0">
                             <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em] block">
-                                O projektu • Kdo jsme
+                                Realita bez příkras • Proč hledáme podporu
                             </span>
                             <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white uppercase leading-tight break-words">
-                                Studentské nadšení, poctivá garážová práce a ostré okruhy
+                                Jedna malá garáž, základní nářadí a obrovská chuť závodit
                             </h2>
                             <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
-                                <strong>Kubíček Motorsport</strong> je naše zastřešující závodní stáj, pod kterou působí vytrvalostní tým <strong>Bombarďáci</strong>. Celý projekt vznikl z čirého nadšení party studentů, kteří se rozhodli nesedět jen u monitorů, ale postavit si vlastní okruhový speciál a vyrazit na trať.
+                                I když aktuálně jezdíme <strong>Gumbalkan GP</strong>, což patří k nejdostupnějším vytrvalostním závodům vůbec, na rozdíl od zaběhnutých týmů nemáme velkou dílnu, zvedáky ani zázemí. Všechno dáváme dohromady v jedné malé garáži se základním vybavením a minimem místa.
                             </p>
                             <p class="text-gray-400 leading-relaxed">
-                                Veškerou přípravu vozu, podvozek, bezpečnostní prvky, polepy i kompletní servis v boxech během závodních víkendů si zajišťujeme sami. Každý kilometr na okruhu je pro nás obrovskou školou techniky, organizace i týmové spolupráce.
+                                Jako studenti táhneme startovné, gumy, brzdy, palivo i vybavení dílny z vlastních kapes a brigád. Každá podpora nám reálně pomáhá vybudovat alespoň základní týmové zázemí, udržet auto spolehlivé a odjet plnou sezónu místo toho, abychom stáli v garáži.
                             </p>
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                                 <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
                                     <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
-                                        <i class="fa-solid fa-wrench"></i>
+                                        <i class="fa-solid fa-warehouse"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-sm text-white uppercase">Vlastní zázemí</h3>
-                                        <p class="text-xs text-gray-400 mt-1">Od přípravy v dílně až po rychlé opravy v boxové uličce.</p>
+                                        <h3 class="font-display font-bold text-sm text-white uppercase">Zázemí & dílna</h3>
+                                        <p class="text-xs text-gray-400 mt-1">Rozšíření nářadí, vybavení boxů a logistiky, kterou oproti soupeřům teprve budujeme od nuly.</p>
                                     </div>
                                 </div>
 
                                 <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
                                     <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
-                                        <i class="fa-solid fa-users"></i>
+                                        <i class="fa-solid fa-gas-pump"></i>
                                     </div>
                                     <div>
-                                        <h3 class="font-display font-bold text-sm text-white uppercase">Silná komunita</h3>
-                                        <p class="text-xs text-gray-400 mt-1">Sdílíme naši cestu, úspěchy i nezdary autenticky s fanoušky.</p>
+                                        <h3 class="font-display font-bold text-sm text-white uppercase">Provoz & startovné</h3>
+                                        <p class="text-xs text-gray-400 mt-1">Pneumatiky, brzdy, palivo a startovné na plnou porci vytrvalostních závodů.</p>
                                     </div>
                                 </div>
                             </div>
@@ -279,18 +283,103 @@
                 </div>
             </section>
 
-            <!-- 3. CO NABÍZÍME PARTNERŮM -->
-            <section id="co-nabizime" class="py-20 lg:py-28 border-t border-white/5">
+            <!-- 3. NAŠE AMBICE / ROAD TO 24H NÜRBURGRING -->
+            <section id="nase-cesta" class="py-20 lg:py-28 border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mb-14">
+                        <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                            Naše vize & dlouhodobý plán
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                            Cesta z Gumbalkanu až na 24h Nürburgring
+                        </h2>
+                        <p class="text-gray-400 mt-3 text-base sm:text-lg">
+                            Nechceme zůstat stát na místě. Máme jasně rozplánované kroky, jak se postupně vypracovat z amatérských vytrvalostních závodů až na nejtěžší vytrvalostní okruh světa — německou Nordschleife.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- Krok 1: 2027 -->
+                        <div class="bg-carbon-800 border border-white/10 rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-racing-orange/15 text-racing-orange font-display font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">
+                                        Sezóna 2027
+                                    </span>
+                                    <span class="font-display font-bold text-2xl text-white/20">01</span>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">
+                                    8–10 závodů Gumbalkan GP
+                                </h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Ostrá zatěžkávací zkouška pro auto i celý tým. Chceme odjet kompletní porci 8 až 10 vytrvalostních závodů v sezóně, nasbírat stovky závodních hodin, zrychlit pitstopy a vybudovat stabilní týmové zázemí.
+                                </p>
+                            </div>
+                            <div class="pt-5 mt-6 border-t border-white/10 text-xs font-display uppercase tracking-wider text-gray-400">
+                                <i class="fa-solid fa-flag-checkered text-racing-orange mr-1.5"></i> Fáze: Spolehlivost & týmová souhra
+                            </div>
+                        </div>
+
+                        <!-- Krok 2: 2028 -->
+                        <div class="bg-carbon-800 border border-white/10 rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden">
+                            <div>
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-racing-yellow/15 text-racing-yellow font-display font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">
+                                        Sezóna 2028
+                                    </span>
+                                    <span class="font-display font-bold text-2xl text-white/20">02</span>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">
+                                    Amater Endurance Cup
+                                </h3>
+                                <p class="text-sm text-gray-300 leading-relaxed">
+                                    Posun o úroveň výš do rychlejší konkurence a profesionálnějšího okruhového prostředí. Přechod na pokročilejší techniku, práce s telemetrií a příprava jezdců na mezinárodní vytrvalostní standardy.
+                                </p>
+                            </div>
+                            <div class="pt-5 mt-6 border-t border-white/10 text-xs font-display uppercase tracking-wider text-gray-400">
+                                <i class="fa-solid fa-gauge-high text-racing-yellow mr-1.5"></i> Fáze: Vyšší rychlost & okruhové licence
+                            </div>
+                        </div>
+
+                        <!-- Krok 3: Hlavní sen - 24h Nürburgring -->
+                        <div class="bg-gradient-to-br from-carbon-800 via-carbon-800 to-carbon-900 border-2 border-racing-orange rounded-2xl p-7 flex flex-col justify-between relative overflow-hidden shadow-2xl shadow-racing-orange/15">
+                            <div class="absolute -right-8 -top-8 w-32 h-32 bg-racing-orange/15 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="relative z-10">
+                                <div class="flex items-center justify-between mb-4">
+                                    <span class="bg-racing-orange text-white font-display font-bold text-xs uppercase tracking-widest px-3 py-1 rounded-full">
+                                        Hlavní cíl týmu
+                                    </span>
+                                    <span class="font-display font-bold text-2xl text-racing-orange/40">03</span>
+                                </div>
+                                <h3 class="font-display font-bold text-2xl text-white uppercase mb-3">
+                                    24 hodin Nürburgring (Nordschleife)
+                                </h3>
+                                <p class="text-sm text-gray-200 leading-relaxed">
+                                    Náš absolutní vrchol a sen, za kterým jdeme. Postavit se jako parta kluků, co začínala v jedné malé garáži, na start legendární <strong>24hodinovky v německém Zeleném pekle (Nordschleife)</strong> a dovézt auto až pod šachovnicový praporek.
+                                </p>
+                            </div>
+                            <div class="pt-5 mt-6 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-racing-orange relative z-10">
+                                <i class="fa-solid fa-trophy mr-1.5"></i> Buďte u toho od samého začátku
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. CO NABÍZÍME PARTNERŮM -->
+            <section id="co-nabizime" class="py-20 lg:py-28 bg-carbon-800/40 border-t border-white/5">
                 <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div class="max-w-3xl mb-14">
                         <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
                             Co nabízíme partnerům
                         </span>
                         <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
-                            Propojte svou značku s energií motorsportu
+                            Propojte svou značku s příběhem, který má tah
                         </h2>
                         <p class="text-gray-400 mt-3 text-base sm:text-lg">
-                            Hledáme partnery, fanoušky a firmy, kteří chtějí podpořit mladou generaci techniků a závodníků. Na oplátku nabízíme viditelnou a autentickou prezentaci na okruzích i v online prostoru.
+                            Partnerům nenabízíme jen samolepku na plechu, ale autentický příběh studentského týmu na cestě z garáže až na Nürburgring.
                         </p>
                     </div>
 
@@ -303,7 +392,7 @@
                                 Logo na závodním voze
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Umístění vašeho loga na karoserii nebo čelní okno našeho speciálu. Vaše značka bude vidět přímo na trati, v depu i na všech fotkách ze závodů.
+                                Umístění vašeho loga na karoserii nebo čelní okno našeho speciálu. Vaše značka bude vidět na 8–10 závodech v sezóně i na všech profi fotkách z trati.
                             </p>
                         </div>
 
@@ -315,7 +404,7 @@
                                 Sociální sítě & videa
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Pravidelné zmínky, označení a představení partnerů v našich příspěvcích, sestřizích ze závodních víkendů a zákulisních videích z dílny.
+                                Pravidelné zmínky, označení a představení partnerů v našich příspěvcích, onboard videích ze závodů a zákulisí stavby v garáži.
                             </p>
                         </div>
 
@@ -327,7 +416,7 @@
                                 Spolujízda & závodní stint
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Možnost svést se v našem speciálu nebo rovnou absolvovat celý ostrý závodní stint na místě spolujezdce přímo při vytrvalostním závodě.
+                                Možnost svést se v našem speciálu nebo rovnou absolvovat celý ostrý závodní stint (30–60 min) na místě spolujezdce přímo při závodě.
                             </p>
                         </div>
 
@@ -336,10 +425,10 @@
                                 <i class="fa-solid fa-handshake"></i>
                             </div>
                             <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                Studentská komunita
+                                Bartr & dlouhodobé partnerství
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Přímé propojení vaší firmy s aktivními studenty technických oborů, prezentace na našem webu i možnost bartrové spolupráce.
+                                Uvítáme nejen finanční podporu, ale i bartrovou pomoc s vybavením dílny, díly, pneumatikami, polepy nebo servisem.
                             </p>
                         </div>
                     </div>
@@ -355,7 +444,7 @@
                                     Vyberte si svou odměnu nebo svezení
                                 </h3>
                                 <p class="text-sm sm:text-base text-gray-300 mt-1 max-w-3xl">
-                                    Podpořte nás napřímo bez prostředníků – od @IG na autě přes 15minutové svezení až po <strong>ostrý 30–60minutový závodní stint spolujezdce</strong> nebo <strong>logo 30&times;30 cm</strong>.
+                                    Podpořte naši cestu na Nürburgring napřímo bez prostředníků – od @IG na autě přes 15minutové svezení až po <strong>ostrý 30–60minutový závodní stint spolujezdce</strong> nebo <strong>logo 30&times;30 cm</strong>.
                                 </p>
                             </div>
                         </div>
@@ -381,7 +470,7 @@
                             Vyberte si, co za podporu dostanete
                         </h2>
                         <p class="text-gray-400 mt-2 max-w-2xl">
-                            100 % vašeho příspěvku jde přímo na pneumatiky, palivo a startovné týmu Bombarďáci. Klikněte na vybranou kartu a okamžitě se vám zobrazí QR kód k platbě.
+                            100 % vašeho příspěvku jde přímo na vybavení dílny, pneumatiky, palivo a startovné na sezónu 2027. Klikněte na vybranou kartu a okamžitě se zobrazí QR kód.
                         </p>
                     </div>
                     <button type="button" onclick="openSubpage('home')" class="self-start md:self-auto text-xs font-display font-bold uppercase tracking-wider text-gray-400 hover:text-white transition">
@@ -494,12 +583,12 @@
                         <!-- Odměna: Velký polep auta (Individuálně -> Kontakt) -->
                         <div onclick="openSubpage('kontakt')" class="sm:col-span-2 cursor-pointer bg-carbon-800/80 border border-white/15 hover:border-racing-orange rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition hover:bg-carbon-700/60">
                             <div>
-                                <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Hlavní partnerství & polep vozu</span>
+                                <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Hlavní partnerství & vybavení dílny</span>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase mt-1">
-                                    Velké logo / polep většiny auta na míru
+                                    Velké logo / polep většiny auta nebo bartr na míru
                                 </h3>
                                 <p class="text-sm text-gray-400 mt-1 max-w-2xl">
-                                    Chcete obsadit celou kapotu, boky vozu, týmový stan nebo se domluvit na bartrové spolupráci? Tohle řešíme individuálně na míru.
+                                    Chcete obsadit kapotu, boky vozu nebo nám pomoct s vybavením garáže, díly či pneumatikami na cestu k 24h Nürburgring? Domluvíme se napřímo.
                                 </p>
                             </div>
                             <span class="shrink-0 clip-racing bg-carbon-900 border border-white/15 text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3.5 text-center">
@@ -509,7 +598,7 @@
 
                     </div>
 
-                    <!-- Pravá strana: Desktop QR panel (na mobilu se navíc otevírá okamžitý pop-up) -->
+                    <!-- Pravá strana: Desktop QR panel -->
                     <div class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28 bg-carbon-800 border-2 border-racing-orange/60 rounded-2xl p-6 sm:p-7 shadow-2xl">
                         <span class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-racing-orange">
                             Okamžitá platba bez poplatků
@@ -560,7 +649,7 @@
                         Individuální domluva & Sociální sítě
                     </h2>
                     <p class="text-gray-400 mt-2 max-w-2xl">
-                        Chcete s námi probrat velký polep auta, zaslat podklady pro logo 30&times;30 cm nebo domluvit termín svezení? Ozvěte se nám přímo.
+                        Chcete s námi probrat velký polep auta, bartrovou pomoc s vybavením dílny nebo domluvit termín svezení? Ozvěte se nám přímo.
                     </p>
                 </div>
 
@@ -594,7 +683,7 @@
                             </div>
                             <h3 class="font-display font-bold text-xl text-white uppercase">Instagram & Sítě</h3>
                             <p class="text-sm text-gray-400">
-                                Sleduj stavbu v dílně, onboardy ze závodů a napiš nám klidně přímo do zpráv (DM).
+                                Sleduj stavbu v garáži, onboardy ze závodů a napiš nám klidně přímo do zpráv (DM).
                             </p>
                         </div>
                         <div class="grid grid-cols-2 gap-3">
@@ -617,7 +706,7 @@
                             </div>
                             <h3 class="font-display font-bold text-xl text-white uppercase">Telefon</h3>
                             <p class="text-sm text-gray-400">
-                                Rychlá domluva ohledně závodního víkendu, polepů nebo předání dílů.
+                                Rychlá domluva ohledně závodního víkendu, polepů nebo předání dílů a nářadí.
                             </p>
                         </div>
                         <a href="tel:+420777000000" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/60 rounded-xl p-3.5 flex items-center justify-center space-x-2.5 text-sm font-bold text-white transition">
@@ -847,7 +936,6 @@
             document.getElementById('modal-custom-amount').value = '';
             generateQR(amount, label, msgCode);
 
-            // Na mobilu a tabletu (šířka pod 1024px) otevře okamžitě QR modální okno
             if (window.innerWidth < 1024) {
                 openQrModal();
             }
