@@ -1,1087 +1,905 @@
 <!DOCTYPE html>
-<html lang="cs">
+<html lang="cs" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOMBARĎÁCI | Kubíček Motorsport</title>
+    <title>KUBÍČEK MOTORSPORT | Tým Bombarďáci</title>
+    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombarďáci. Představení projektu, možnosti spolupráce a podpora přes crowdfunding.">
+    
+    <!-- Google Fonts: Chakra Petch & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Ikony -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['"Chakra Petch"', 'sans-serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        carbon: {
+                            950: '#08080a',
+                            900: '#0b0b0e',
+                            800: '#141419',
+                            700: '#1c1d24',
+                        },
+                        racing: {
+                            orange: '#ff4d00',
+                            orangeHover: '#e04400',
+                            yellow: '#facc15',
+                            blue: '#1d4ed8'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
     <style>
-        :root {
-            --bg-dark: #090a0d;
-            --bg-card: #12141a;
-            --bg-card-hover: #191c24;
-            --accent: #e62e2d;
-            --accent-hover: #ff3b3a;
-            --text-main: #f4f5f7;
-            --text-muted: #9aa0ad;
-            --border: rgba(255, 255, 255, 0.08);
+        /* Jemná karbonová mřížka na pozadí */
+        .bg-carbon-grid {
+            background-color: #0b0b0e;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 36px 36px;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        /* Zkosené závodní rohy tlačítek */
+        .clip-racing {
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
         }
 
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            background-color: var(--bg-dark);
-            color: var(--text-main);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        /* Horní navigace */
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 100;
-            background: rgba(9, 10, 13, 0.92);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--border);
-        }
-
-        .nav-container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 0.9rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-        }
-
-        .brand {
-            display: flex;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .brand-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.7rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-main);
-            line-height: 1.05;
-        }
-
-        .brand-title span {
-            color: var(--accent);
-        }
-
-        .brand-sub {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            color: var(--text-muted);
-        }
-
-        .nav-menu {
-            display: flex;
-            align-items: center;
-            gap: 0.4rem;
-            flex-wrap: wrap;
-        }
-
-        .nav-link {
-            background: transparent;
-            border: 1px solid transparent;
-            color: var(--text-muted);
-            padding: 0.5rem 0.95rem;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.88rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-
-        .nav-link:hover {
-            color: #fff;
-            background: var(--bg-card);
-        }
-
-        .nav-link.active {
-            color: #fff;
-            background: var(--bg-card);
-            border-color: var(--border);
-        }
-
-        .nav-link.muted-link {
-            opacity: 0.65;
-            font-weight: 400;
-        }
-
-        .nav-link.muted-link:hover {
-            opacity: 1;
-        }
-
-        .nav-cta {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 0.6rem 1.35rem;
-            border-radius: 6px;
-            font-family: 'Oswald', sans-serif;
-            font-size: 0.98rem;
-            letter-spacing: 0.8px;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(230, 46, 45, 0.35);
-            transition: all 0.2s;
-            margin-left: 0.3rem;
-        }
-
-        .nav-cta:hover, .nav-cta.active {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        /* Podstránky */
-        main {
-            flex: 1;
-        }
-
+        /* Přepínání podstránek */
         .subpage {
             display: none;
-            animation: fadeIn 0.25s ease;
         }
-
         .subpage.active {
             display: block;
+            animation: pageFade 0.25s ease-out;
         }
-
-        @keyframes fadeIn {
+        @keyframes pageFade {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
         }
-
-        .container {
-            max-width: 1140px;
-            margin: 0 auto;
-            padding: 2.5rem 1.5rem;
-        }
-
-        /* PODSTRÁNKA 1: BOHATÝ ÚVOD (O NÁS + FOTKY + CTA) */
-        .hero {
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
-            gap: 2.5rem;
-            align-items: center;
-            padding: 1.5rem 0 3.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .badge {
-            display: inline-block;
-            background: rgba(230, 46, 45, 0.14);
-            color: var(--accent);
-            border: 1px solid rgba(230, 46, 45, 0.35);
-            padding: 0.3rem 0.85rem;
-            border-radius: 99px;
-            font-size: 0.78rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            margin-bottom: 1.1rem;
-        }
-
-        .hero h1 {
-            font-family: 'Oswald', sans-serif;
-            font-size: clamp(2.5rem, 5vw, 3.9rem);
-            line-height: 1.06;
-            text-transform: uppercase;
-            margin-bottom: 1.1rem;
-        }
-
-        .hero p {
-            color: var(--text-muted);
-            font-size: 1.06rem;
-            margin-bottom: 1.9rem;
-            max-width: 530px;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            align-items: center;
-        }
-
-        .btn-hero-main {
-            background: var(--accent);
-            color: #fff;
-            border: none;
-            padding: 1.1rem 2.2rem;
-            border-radius: 8px;
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.2rem;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            cursor: pointer;
-            box-shadow: 0 10px 28px rgba(230, 46, 45, 0.4);
-            transition: all 0.2s;
-        }
-
-        .btn-hero-main:hover {
-            background: var(--accent-hover);
-            transform: translateY(-2px);
-        }
-
-        .btn-hero-sec {
-            background: var(--bg-card);
-            color: #fff;
-            border: 1px solid var(--border);
-            padding: 1.1rem 1.6rem;
-            border-radius: 8px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-decoration: none;
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-
-        .btn-hero-sec:hover {
-            background: var(--bg-card-hover);
-        }
-
-        .media-frame {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 14px;
-            padding: 0.7rem;
-            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
-        }
-
-        .media-frame img {
-            width: 100%;
-            max-height: 390px;
-            object-fit: contain;
-            background: #050608;
-            border-radius: 8px;
-            display: block;
-        }
-
-        /* Sekce na hlavní straně */
-        .home-section {
-            padding: 3.5rem 0;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .home-section:last-child {
-            border-bottom: none;
-        }
-
-        .section-title {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2.1rem;
-            text-transform: uppercase;
-            margin-bottom: 0.5rem;
-        }
-
-        .section-lead {
-            color: var(--text-muted);
-            font-size: 1rem;
-            max-width: 680px;
-            margin-bottom: 2.2rem;
-        }
-
-        .story-split {
-            display: grid;
-            grid-template-columns: 0.95fr 1.05fr;
-            gap: 2.5rem;
-            align-items: center;
-        }
-
-        .story-points {
-            display: flex;
-            flex-direction: column;
-            gap: 1.2rem;
-        }
-
-        .point-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.35rem 1.5rem;
-        }
-
-        .point-card h3 {
-            font-size: 1.1rem;
-            margin-bottom: 0.35rem;
-            color: #fff;
-        }
-
-        .point-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
-        /* Pás vybraných fotek přímo na úvodní straně */
-        .featured-photos {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.25rem;
-            margin-top: 1.5rem;
-        }
-
-        .featured-photo-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.55rem;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .featured-photo-item:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent);
-        }
-
-        .featured-photo-item img {
-            width: 100%;
-            height: 230px;
-            object-fit: contain;
-            background: #050608;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* Spodní CTA banner na úvodní straně */
-        .bottom-cta-box {
-            background: linear-gradient(135deg, #161922 0%, #0e1015 100%);
-            border: 1px solid rgba(230, 46, 45, 0.35);
-            border-radius: 14px;
-            padding: 2.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1.5rem;
-        }
-
-        .bottom-cta-box h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2rem;
-            text-transform: uppercase;
-            margin-bottom: 0.3rem;
-        }
-
-        .bottom-cta-box p {
-            color: var(--text-muted);
-            max-width: 560px;
-        }
-
-        /* Společné hlavičky ostatních podstránek */
-        .page-header {
-            margin-bottom: 2.2rem;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 1.2rem;
-        }
-
-        .page-header h2 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 2.3rem;
-            text-transform: uppercase;
-        }
-
-        .page-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        /* PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY) */
-        .cf-layout {
-            display: grid;
-            grid-template-columns: 1.35fr 0.65fr;
-            gap: 2rem;
-            align-items: start;
-        }
-
-        .rewards-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 1.1rem;
-        }
-
-        .reward-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.4rem;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        .reward-card:hover {
-            border-color: rgba(230, 46, 45, 0.5);
-            background: var(--bg-card-hover);
-            transform: translateY(-2px);
-        }
-
-        .reward-card.selected {
-            border: 2px solid var(--accent);
-            background: rgba(230, 46, 45, 0.08);
-        }
-
-        .reward-tag {
-            font-size: 0.72rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--accent);
-            font-weight: 700;
-            margin-bottom: 0.35rem;
-        }
-
-        .reward-price {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.8rem;
-            color: #fff;
-            margin-bottom: 0.4rem;
-        }
-
-        .reward-title {
-            font-weight: 700;
-            font-size: 1.05rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .reward-desc {
-            font-size: 0.88rem;
-            color: var(--text-muted);
-            margin-bottom: 1rem;
-        }
-
-        .reward-select-hint {
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--accent);
-        }
-
-        .qr-sidebar {
-            position: sticky;
-            top: 90px;
-            background: var(--bg-card);
-            border: 1px solid rgba(230, 46, 45, 0.35);
-            border-radius: 14px;
-            padding: 1.6rem;
-        }
-
-        .qr-sidebar h3 {
-            font-family: 'Oswald', sans-serif;
-            font-size: 1.4rem;
-            text-transform: uppercase;
-            margin-bottom: 0.3rem;
-        }
-
-        .selected-box {
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            padding: 0.85rem;
-            margin: 1rem 0;
-        }
-
-        .selected-box small {
-            display: block;
-            color: var(--text-muted);
-            font-size: 0.76rem;
-        }
-
-        .selected-box strong {
-            font-size: 1rem;
-            color: #fff;
-        }
-
-        .qr-white-card {
-            background: #fff;
-            color: #111;
-            border-radius: 10px;
-            padding: 1.2rem;
-            text-align: center;
-            margin: 1rem 0;
-        }
-
-        .qr-white-card img {
-            width: 195px;
-            height: 195px;
-            display: block;
-            margin: 0 auto 0.5rem;
-        }
-
-        .qr-white-card .acc {
-            font-family: monospace;
-            font-size: 0.8rem;
-            color: #444;
-            margin-top: 0.25rem;
-        }
-
-        .custom-field {
-            margin-top: 1rem;
-            padding-top: 1rem;
-            border-top: 1px solid var(--border);
-        }
-
-        .custom-field label {
-            display: block;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 0.4rem;
-        }
-
-        .custom-field input {
-            width: 100%;
-            background: var(--bg-dark);
-            border: 1px solid var(--border);
-            color: #fff;
-            padding: 0.65rem 0.85rem;
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-
-        /* PODSTRÁNKA 3: KONTAKT */
-        .contact-cards {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .contact-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 1.8rem;
-            display: flex;
-            flex-direction: column;
-            gap: 0.8rem;
-        }
-
-        .icon-circle {
-            width: 48px;
-            height: 48px;
-            border-radius: 10px;
-            background: rgba(230, 46, 45, 0.14);
-            color: var(--accent);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .contact-link {
-            color: #fff;
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.05rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            margin-top: auto;
-        }
-
-        .contact-link:hover {
-            color: var(--accent);
-        }
-
-        /* PODSTRÁNKA 4: GALERIE (V OUTU) */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .gallery-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.6rem;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent);
-        }
-
-        .gallery-card img {
-            width: 100%;
-            height: 245px;
-            object-fit: contain;
-            background: #050608;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* Lightbox */
-        .lightbox {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.92);
-            z-index: 1000;
-            justify-content: center;
-            align-items: center;
-            padding: 1.5rem;
-        }
-
-        .lightbox.open {
-            display: flex;
-        }
-
-        .lightbox img {
-            max-width: 95%;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 8px;
-        }
-
-        .lightbox-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            color: #fff;
-            font-size: 2.2rem;
-            cursor: pointer;
-            background: none;
-            border: none;
-        }
-
-        /* Patička s IG ikonkou a odkazem na galerii */
-        footer {
-            border-top: 1px solid var(--border);
-            padding: 1.8rem 1.5rem;
-            margin-top: auto;
-            background: #07080a;
-        }
-
-        .footer-inner {
-            max-width: 1140px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 1rem;
-            color: var(--text-muted);
-            font-size: 0.85rem;
-        }
-
-        .social-icons {
-            display: flex;
-            gap: 0.7rem;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .social-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            color: var(--text-main);
-            text-decoration: none;
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            padding: 0.45rem 0.9rem;
-            border-radius: 6px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: border-color 0.2s, color 0.2s;
-        }
-
-        .social-btn:hover {
-            border-color: var(--accent);
-            color: var(--accent);
-        }
-
-        .disclaimer {
-            max-width: 1140px;
-            margin: 0.9rem auto 0;
-            padding-top: 0.9rem;
-            border-top: 1px solid rgba(255,255,255,0.04);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            opacity: 0.75;
-        }
-
-        @media (max-width: 860px) {
-            .hero, .story-split, .cf-layout, .featured-photos {
-                grid-template-columns: 1fr;
-            }
-            .qr-sidebar {
-                position: static;
-            }
-        }
     </style>
 </head>
-<body>
+<body class="bg-carbon-grid text-gray-200 font-sans antialiased selection:bg-racing-orange selection:text-white overflow-x-hidden flex flex-col min-h-screen">
 
-<header>
-    <div class="nav-container">
-        <div class="brand" onclick="openPage('home')">
-            <div class="brand-title">BOMBAR<span>ĎÁCI</span></div>
-            <div class="brand-sub">Kubíček Motorsport &bull; Studentský závodní tým</div>
-        </div>
-        <nav class="nav-menu">
-            <button class="nav-link active" id="nav-home" onclick="openPage('home')">Úvod & O nás</button>
-            <button class="nav-link" id="nav-contact" onclick="openPage('contact')">Kontakt</button>
-            <button class="nav-link muted-link" id="nav-gallery" onclick="openPage('gallery')">Galerie</button>
-            <button class="nav-cta" id="nav-support" onclick="openPage('support')">Podpořit nás</button>
-        </nav>
-    </div>
-</header>
-
-<main>
-    <!-- PODSTRÁNKA 1: PLNÁ ÚVODNÍ STRÁNKA (HERO + O NÁS + FOTKY + CTA) -->
-    <section id="page-home" class="subpage active">
-        <div class="container">
-            <!-- Hero -->
-            <div class="hero">
+    <!-- =========================================================================
+         HORNÍ NAVIGAČNÍ LIŠTA (PODSTRÁNKY + VELKÉ TLAČÍTKO PODPOŘIT)
+         ========================================================================= -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-carbon-950/90 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+            <!-- Logo / Název stáje -->
+            <button type="button" onclick="openSubpage('home')" class="flex items-center space-x-2.5 text-left group">
+                <span class="w-3 h-3 bg-racing-orange inline-block transform -skew-x-12 group-hover:scale-110 transition"></span>
                 <div>
-                    <span class="badge">Vytrvalostní okruhové závody</span>
-                    <h1>Studentský zápal.<br>Skutečný motorsport.</h1>
-                    <p>
-                        Jsme tým <strong>Bombarďáci</strong> pod hlavičkou <strong>Kubíček Motorsport</strong>. 
-                        Stavíme závodní vůz vlastníma rukama, trávíme noci v dílně a míříme na start vytrvalostních okruhových závodů.
-                    </p>
-                    <div class="hero-buttons">
-                        <button class="btn-hero-main" onclick="openPage('support')">Podpořit nás</button>
-                        <a href="#o-nas" class="btn-hero-sec">Více o týmu</a>
-                    </div>
+                    <span class="font-display font-bold text-lg sm:text-xl text-white tracking-wider block leading-none">
+                        KUBÍČEK <span class="text-racing-orange">MOTORSPORT</span>
+                    </span>
+                    <span class="text-[10px] font-display uppercase tracking-[0.22em] text-gray-400 block mt-0.5">
+                        Tým Bombarďáci
+                    </span>
                 </div>
-                <div class="media-frame">
-                    <img src="1.jpeg" alt="Bombarďáci - Kubíček Motorsport">
-                </div>
+            </button>
+
+            <!-- Desktop menu -->
+            <nav class="hidden md:flex items-center space-x-2">
+                <button type="button" onclick="openSubpage('home')" data-nav="home" class="nav-tab px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-white bg-white/10 transition">
+                    Úvod & O nás
+                </button>
+                <button type="button" onclick="openSubpage('home', 'co-nabizime')" class="px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition">
+                    Partnerství
+                </button>
+                <button type="button" onclick="openSubpage('kontakt')" data-nav="kontakt" class="nav-tab px-3.5 py-2 rounded-lg font-display font-semibold text-xs uppercase tracking-wider text-gray-300 hover:text-white hover:bg-white/5 transition">
+                    Kontakt
+                </button>
+                <!-- Galerie odsunutá do outu -->
+                <button type="button" onclick="openSubpage('galerie')" data-nav="galerie" class="nav-tab px-3 py-2 rounded-lg font-display text-xs uppercase tracking-wider text-gray-500 hover:text-gray-300 transition">
+                    Galerie
+                </button>
+                <button type="button" onclick="openSubpage('podpora')" data-nav="podpora" class="ml-2 clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3 transition shadow-lg shadow-racing-orange/25">
+                    <i class="fa-solid fa-flag-checkered mr-1.5"></i>Podpořit nás
+                </button>
+            </nav>
+
+            <!-- Mobilní tlačítka -->
+            <div class="flex items-center space-x-2 md:hidden">
+                <button type="button" onclick="openSubpage('podpora')" class="clip-racing bg-racing-orange text-white font-display font-bold text-xs uppercase tracking-wider px-3.5 py-2">
+                    Podpořit
+                </button>
+                <button id="mobile-menu-btn" type="button" aria-label="Menu" class="w-10 h-10 rounded-lg bg-carbon-800 border border-white/10 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
             </div>
+        </div>
 
-            <!-- O nás + fotka z akce -->
-            <div id="o-nas" class="home-section">
-                <h2 class="section-title">Kdo jsou Bombarďáci?</h2>
-                <p class="section-lead">
-                    Žádné velké tovární zázemí ani neomezené rozpočty. Jsme parta studentů a nadšenců, kteří spojili technické znalosti, vlastní nářadí a odhodlání ukázat se na trati.
-                </p>
+        <!-- Mobilní rozbalovací menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-carbon-900 border-b border-white/10 px-4 py-4 space-y-2">
+            <button type="button" onclick="openSubpage('home')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-white bg-white/5">Úvod & O nás</button>
+            <button type="button" onclick="openSubpage('home', 'co-nabizime')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Co nabízíme partnerům</button>
+            <button type="button" onclick="openSubpage('podpora')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-racing-orange">Podpořit nás (Odměny)</button>
+            <button type="button" onclick="openSubpage('kontakt')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Kontakt</button>
+            <button type="button" onclick="openSubpage('galerie')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display text-xs uppercase text-gray-500">Galerie (9 fotek)</button>
+        </div>
+    </header>
 
-                <div class="story-split">
-                    <div class="media-frame">
-                        <img src="2.jpeg" alt="Příprava vozu Bombarďáci">
-                    </div>
-                    <div class="story-points">
-                        <div class="point-card">
-                            <h3>Všechno vlastníma rukama</h3>
-                            <p>Od kompletní přípravy auta v dílně přes logistiku až po rychlé pitstopy během závodu – celý tým táhne za jeden provaz.</p>
+    <main class="flex-1">
+
+        <!-- =========================================================================
+             PODSTRÁNKA 1: HLAVNÍ STRÁNKA (HERO + O PROJEKTU + CO NABÍZÍME)
+             ========================================================================= -->
+        <div id="page-home" class="subpage active">
+            
+            <!-- 1. ÚVODNÍ SEKCE (HERO) -->
+            <section id="top" class="relative min-h-[85vh] flex items-center pt-28 pb-12 lg:pt-32 lg:pb-16 overflow-hidden">
+                <div class="absolute top-24 right-0 w-96 h-96 bg-racing-orange/10 rounded-full blur-3xl pointer-events-none"></div>
+                <div class="absolute bottom-0 left-0 w-80 h-80 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+                        
+                        <!-- Levý sloupec: Texty a tlačítka -->
+                        <div class="lg:col-span-6 space-y-5">
+                            <div class="inline-flex items-center space-x-2.5 bg-carbon-800 border border-white/10 px-4 py-1.5 rounded-full">
+                                <span class="w-2 h-2 rounded-full bg-racing-orange animate-pulse"></span>
+                                <span class="text-xs font-display font-bold uppercase tracking-[0.2em] text-gray-300">
+                                    Studentský okruhový projekt
+                                </span>
+                            </div>
+
+                            <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.35rem] text-white uppercase tracking-tight leading-[1.06]">
+                                KUBÍČEK <span class="text-racing-orange">MOTORSPORT</span>
+                                <span class="block text-xl sm:text-2xl lg:text-3xl text-gray-300 mt-2 tracking-wide">
+                                    — TÝM BOMBARĎÁCI
+                                </span>
+                            </h1>
+
+                            <p class="text-sm sm:text-base lg:text-lg text-gray-300 leading-relaxed max-w-xl">
+                                Jsme parta studentů a nadšenců do motorsportu, která vlastníma rukama staví závodní speciál a vyráží na vytrvalostní okruhové závody. Spojujeme poctivou práci v dílně, týmového ducha a radost z rychlosti.
+                            </p>
+
+                            <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
+                                <!-- HLAVNÍ TLAČÍTKO NA PODSTRÁNKU PODPOŘIT NÁS -->
+                                <button type="button" onclick="openSubpage('podpora')" class="clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-4 transition text-center shadow-lg shadow-racing-orange/25">
+                                    <i class="fa-solid fa-flag-checkered mr-2"></i>Podpořit projekt (Odměny)
+                                </button>
+                                <a href="#co-nabizime" class="clip-racing bg-carbon-800 hover:bg-carbon-700 border border-white/15 text-white font-display font-semibold text-sm uppercase tracking-wider px-7 py-4 transition text-center">
+                                    Staňte se partnerem
+                                </a>
+                            </div>
+
+                            <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
+                                <div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">100 %</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">Vlastní stavba & servis</div>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-racing-orange">OKRUHY</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">Vytrvalostní závody</div>
+                                </div>
+                                <div>
+                                    <div class="font-display font-bold text-lg sm:text-2xl text-white">PARTA</div>
+                                    <div class="text-xs text-gray-400 mt-0.5">Tým Bombarďáci</div>
+                                </div>
+                            </div>
                         </div>
-                        <div class="point-card">
-                            <h3>Vytrvalostní okruhové závody</h3>
-                            <p>Jezdíme mnohahodinové závody, kde nerozhoduje jedno rychlé kolo, ale spolehlivost, týmová souhra v boxech a vytrvalost.</p>
+
+                        <!-- Pravý sloupec: Hlavní fotka 5.jpg -->
+                        <div class="lg:col-span-6">
+                            <div onclick="openLightbox(4)" class="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-2xl cursor-pointer group">
+                                <img src="5.jpg"
+                                     data-num="5"
+                                     onerror="handleImgFallback(this)"
+                                     alt="Kubíček Motorsport - Tým Bombarďáci v depu"
+                                     class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                            </div>
                         </div>
-                        <div class="point-card">
-                            <h3>Otevřená cesta pro fanoušky i partnery</h3>
-                            <p>Každý, kdo nás podpoří, se stává součástí týmu – ať už jménem na karoserii, logem firmy nebo svezením přímo na okruhu.</p>
-                        </div>
+
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Pár vybraných fotek přímo v příběhu -->
-            <div class="home-section">
-                <h2 class="section-title">Z dílny i z boxové uličky</h2>
-                <p class="section-lead">Pár momentek z naší cesty na okruhy (kliknutím fotku zvětšíš).</p>
+            <!-- 2. O PROJEKTU / KDO JSME -->
+            <section id="o-projektu" class="py-20 lg:py-28 bg-carbon-800/50 border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                        
+                        <div class="lg:col-span-6 order-2 lg:order-1 space-y-4">
+                            <div onclick="openLightbox(8)" class="aspect-[16/10] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                                <img src="9.jpg"
+                                     data-num="9"
+                                     onerror="handleImgFallback(this)"
+                                     alt="Průjezd zatáčkou na okruhu"
+                                     class="w-full h-full object-cover object-[center_58%] group-hover:scale-[1.03] transition duration-500">
+                            </div>
 
-                <div class="featured-photos">
-                    <div class="featured-photo-item" onclick="openLightbox('3.jpeg')">
-                        <img src="3.jpeg" alt="Bombarďáci v akci" loading="lazy">
-                    </div>
-                    <div class="featured-photo-item" onclick="openLightbox('4.jpeg')">
-                        <img src="4.jpeg" alt="Zázemí týmu" loading="lazy">
-                    </div>
-                    <div class="featured-photo-item" onclick="openLightbox('5.jpeg')">
-                        <img src="5.jpeg" alt="Na trati" loading="lazy">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div onclick="openLightbox(2)" class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                                    <img src="3.jpg"
+                                         data-num="3"
+                                         onerror="handleImgFallback(this)"
+                                         alt="Tým s vlekem a doprovodným vozem"
+                                         class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                                </div>
+
+                                <div onclick="openLightbox(3)" class="aspect-[4/3] rounded-2xl overflow-hidden border border-white/15 bg-carbon-800 shadow-xl cursor-pointer group">
+                                    <img src="4.jpg"
+                                         data-num="4"
+                                         onerror="handleImgFallback(this)"
+                                         alt="Týmový servis v boxech"
+                                         class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 min-w-0">
+                            <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em] block">
+                                O projektu • Kdo jsme
+                            </span>
+                            <h2 class="font-display font-bold text-2xl sm:text-3xl lg:text-4xl text-white uppercase leading-tight break-words">
+                                Studentské nadšení, poctivá garážová práce a ostré okruhy
+                            </h2>
+                            <p class="text-gray-300 text-base sm:text-lg leading-relaxed">
+                                <strong>Kubíček Motorsport</strong> je naše zastřešující závodní stáj, pod kterou působí vytrvalostní tým <strong>Bombarďáci</strong>. Celý projekt vznikl z čirého nadšení party studentů, kteří se rozhodli nesedět jen u monitorů, ale postavit si vlastní okruhový speciál a vyrazit na trať.
+                            </p>
+                            <p class="text-gray-400 leading-relaxed">
+                                Veškerou přípravu vozu, podvozek, bezpečnostní prvky, polepy i kompletní servis v boxech během závodních víkendů si zajišťujeme sami. Každý kilometr na okruhu je pro nás obrovskou školou techniky, organizace i týmové spolupráce.
+                            </p>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-wrench"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-white uppercase">Vlastní zázemí</h3>
+                                        <p class="text-xs text-gray-400 mt-1">Od přípravy v dílně až po rychlé opravy v boxové uličce.</p>
+                                    </div>
+                                </div>
+
+                                <div class="bg-carbon-900/90 border border-white/10 p-4 rounded-xl flex items-start space-x-3.5">
+                                    <div class="w-9 h-9 rounded-lg bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                        <i class="fa-solid fa-users"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="font-display font-bold text-sm text-white uppercase">Silná komunita</h3>
+                                        <p class="text-xs text-gray-400 mt-1">Sdílíme naši cestu, úspěchy i nezdary autenticky s fanoušky.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
-            </div>
+            </section>
 
-            <!-- Závěrečná výzva k podpoře -->
-            <div class="home-section">
-                <div class="bottom-cta-box">
+            <!-- 3. CO NABÍZÍME PARTNERŮM -->
+            <section id="co-nabizime" class="py-20 lg:py-28 border-t border-white/5">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="max-w-3xl mb-14">
+                        <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                            Co nabízíme partnerům
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                            Propojte svou značku s energií motorsportu
+                        </h2>
+                        <p class="text-gray-400 mt-3 text-base sm:text-lg">
+                            Hledáme partnery, fanoušky a firmy, kteří chtějí podpořit mladou generaci techniků a závodníků. Na oplátku nabízíme viditelnou a autentickou prezentaci na okruzích i v online prostoru.
+                        </p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                        <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                                <i class="fa-solid fa-car-side"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                Logo na závodním voze
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Umístění vašeho loga na karoserii nebo čelní okno našeho speciálu. Vaše značka bude vidět přímo na trati, v depu i na všech fotkách ze závodů.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                                <i class="fa-solid fa-video"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                Sociální sítě & videa
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Pravidelné zmínky, označení a představení partnerů v našich příspěvcích, sestřizích ze závodních víkendů a zákulisních videích z dílny.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                                <i class="fa-solid fa-helmet-safety"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                Zážitky v depu & spolujízda
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Možnost nahlédnout přímo do našeho zázemí během závodního dne, zažít atmosféru v boxech nebo se svézt na místě spolujezdce při testování.
+                            </p>
+                        </div>
+
+                        <div class="bg-carbon-800 border border-white/10 hover:border-racing-orange/50 rounded-2xl p-6 transition">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl mb-5">
+                                <i class="fa-solid fa-handshake"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                Studentská komunita
+                            </h3>
+                            <p class="text-sm text-gray-400 leading-relaxed">
+                                Přímé propojení vaší firmy s aktivními studenty technických oborů, prezentace na našem webu i možnost přistavení vozu na vaše firemní akce.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Výzva do podstránky Podpořit nás -->
+                    <div class="mt-10 bg-carbon-800/90 border border-racing-orange/40 rounded-2xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-11 h-11 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center shrink-0 mt-0.5">
+                                <i class="fa-solid fa-trophy text-lg"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase">
+                                    Vyberte si svou odměnu za podporu týmu
+                                </h3>
+                                <p class="text-sm sm:text-base text-gray-300 mt-1 max-w-3xl">
+                                    Podpořte nás napřímo bez provizí třetím stranám – od jména na autě přes VIP vstup do depa až po <strong>ostrý zážitek na místě spolujezdce přímo na okruhu</strong> nebo <strong>logo 30&times;30 cm na voze</strong>.
+                                </p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="openSubpage('podpora')" class="shrink-0 clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-xs sm:text-sm uppercase tracking-wider px-7 py-4 transition shadow-lg shadow-racing-orange/25">
+                            Otevřít nabídku odměn ➔
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- =========================================================================
+             PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY + QR PLATBA)
+             ========================================================================= -->
+        <div id="page-podpora" class="subpage pt-28 pb-20 lg:pt-32 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 border-b border-white/10 pb-6">
                     <div>
-                        <h2>Chceš jet v tom s námi?</h2>
-                        <p>Mrkni na odměny pro fanoušky i firmy – od jména na autě přes VIP vstup do depa až po ostré svezení na okruhu nebo logo 30&times;30 cm.</p>
+                        <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                            Přímá podpora týmu • Odměny
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                            Vyberte si, co za podporu dostanete
+                        </h2>
+                        <p class="text-gray-400 mt-2 max-w-2xl">
+                            100 % vašeho příspěvku jde přímo na pneumatiky, palivo a startovné týmu Bombarďáci. Klikněte na odměnu a vpravo se ihned vygeneruje QR kód.
+                        </p>
                     </div>
-                    <button class="btn-hero-main" onclick="openPage('support')">Vybrat odměnu &rarr;</button>
+                    <button type="button" onclick="openSubpage('home')" class="self-start md:self-auto text-xs font-display font-bold uppercase tracking-wider text-gray-400 hover:text-white transition">
+                        <i class="fa-solid fa-arrow-left mr-1.5"></i> Zpět na úvod
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- Levá strana: Karty odměn -->
+                    <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        
+                        <!-- Odměna 1 -->
+                        <div onclick="selectReward(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE', this)" class="reward-card cursor-pointer bg-carbon-800 border-2 border-racing-orange rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Fanouškovský základ</span>
+                                    <span class="font-display font-bold text-2xl text-white">300 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    Tvé jméno přímo na autě
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Nalepíme tvé jméno nebo přezdívku na karoserii našeho závodního speciálu na celou sezónu a přidáme týmovou samolepku.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-racing-orange">
+                                <i class="fa-solid fa-check-circle mr-1.5"></i> Vybrat tuto odměnu
+                            </div>
+                        </div>
+
+                        <!-- Odměna 2 -->
+                        <div onclick="selectReward(1000, 'VIP vstup do depa během závodu', 'VIP DEPO', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Zákulisí závodů</span>
+                                    <span class="font-display font-bold text-2xl text-white">1 000 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    VIP zázemí v boxech na okruhu
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Přijď za námi přímo do depa během závodního dne! Prohlédneš si auto zblízka, zažiješ atmosféru pitstopů a dáš si s týmem kafe.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
+                                Vybrat tuto odměnu ➔
+                            </div>
+                        </div>
+
+                        <!-- Odměna 3 -->
+                        <div onclick="selectReward(2500, 'Svezení na okruhu (Co-drive)', 'SVEZENI OKRUH', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Adrenalinový zážitek</span>
+                                    <span class="font-display font-bold text-2xl text-white">2 500 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    Svezení v autě přímo na okruhu
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Sedneš si do závodní skořepiny na místo spolujezdce a zažiješ ostrá kola na okruhu (Brno / Most / Vysoké Mýto) na vlastní kůži.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
+                                Vybrat tuto odměnu ➔
+                            </div>
+                        </div>
+
+                        <!-- Odměna 4 -->
+                        <div onclick="selectReward(4000, 'Logo 30x30 cm na autě', 'LOGO 30X30', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Pro firmy & živnostníky</span>
+                                    <span class="font-display font-bold text-2xl text-white">4 000 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    Logo 30 &times; 30 cm na voze (celá sezóna)
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Umístíme vaše logo (30 &times; 30 cm) na viditelné místo karoserie na všechny závody sezóny + představení a označení na Instagramu.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
+                                Vybrat tuto odměnu ➔
+                            </div>
+                        </div>
+
+                        <!-- Odměna 5 -->
+                        <div onclick="selectReward(10000, 'Hlavní partner + Co-drive + VIP', 'PARTNER BALICEK', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Kompletní balíček</span>
+                                    <span class="font-display font-bold text-2xl text-white">10 000 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    Velké logo + svezení na okruhu + VIP depo
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Výrazné polepy na kapotě či boku vozu, ostré svezení na okruhu, VIP vstup do boxů pro 2 osoby a společné foto s týmem.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
+                                Vybrat tuto odměnu ➔
+                            </div>
+                        </div>
+
+                        <!-- Odměna 6 -->
+                        <div onclick="selectReward(500, 'Kanystr závodního paliva', 'PALIVO', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                            <div>
+                                <div class="flex items-center justify-between mb-3">
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-gray-400">Čistá podpora</span>
+                                    <span class="font-display font-bold text-2xl text-white">500 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
+                                    Kanystr závodního paliva
+                                </h3>
+                                <p class="text-sm text-gray-400 leading-relaxed">
+                                    Chceš jen přispět na benzín a gumy? Děkujeme! V panelu vpravo si můžeš částku kdykoli upravit podle sebe.
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
+                                Vybrat tuto odměnu ➔
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Pravá strana: QR Platba -->
+                    <div class="lg:col-span-4 lg:sticky lg:top-28 bg-carbon-800 border-2 border-racing-orange/60 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                        <span class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-racing-orange">
+                            Okamžitá platba bez poplatků
+                        </span>
+                        <h3 class="font-display font-bold text-2xl text-white uppercase mt-1">
+                            QR Platba na účet
+                        </h3>
+
+                        <div class="bg-carbon-900 border border-white/10 rounded-xl p-3.5 my-4">
+                            <div class="text-[11px] uppercase tracking-wider text-gray-400">Vybraná odměna:</div>
+                            <div id="selected-reward-name" class="font-display font-bold text-base text-white mt-0.5">
+                                Jméno na autě + samolepka (300 Kč)
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl p-4 text-center my-4">
+                            <img id="qr-img" src="" alt="QR Platba" class="w-48 h-48 mx-auto">
+                            <div class="text-xs font-bold text-gray-900 mt-2">Naskenujte v mobilní bance</div>
+                            <div id="account-display" class="text-xs font-mono text-gray-600 mt-0.5">Účet: 2400000000/2010</div>
+                        </div>
+
+                        <p class="text-xs text-gray-400 leading-relaxed">
+                            <i class="fa-solid fa-circle-info text-racing-orange mr-1"></i>
+                            Do zprávy pro příjemce jsme automaticky doplnili kód odměny. Připište tam prosím svůj <strong class="text-white">e-mail nebo Instagram</strong>, ať se vám hned ozveme!
+                        </p>
+
+                        <div class="mt-4 pt-4 border-t border-white/10">
+                            <label for="custom-amount" class="block text-xs font-display uppercase tracking-wider text-gray-400 mb-1.5">
+                                Jiná částka v Kč:
+                            </label>
+                            <input type="number" id="custom-amount" placeholder="Např. 750" min="10" oninput="updateCustomAmount(this.value)" class="w-full bg-carbon-900 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-orange">
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY) -->
-    <section id="page-support" class="subpage">
-        <div class="container">
-            <div class="page-header">
-                <span class="badge">Odměny za podporu týmu</span>
-                <h2>Podpořit tým Bombarďáci</h2>
-                <p>Vyber si konkrétní odměnu za svůj příspěvek – vpravo se ti rovnou vygeneruje QR kód s předvyplněným vzkazem.</p>
-            </div>
-
-            <div class="cf-layout">
-                <div class="rewards-grid">
-                    <!-- Odměna 1 -->
-                    <div class="reward-card selected" onclick="selectReward(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE', this)">
-                        <div>
-                            <div class="reward-tag">Fanouškovský základ</div>
-                            <div class="reward-price">300 Kč</div>
-                            <div class="reward-title">Tvé jméno přímo na autě</div>
-                            <div class="reward-desc">Nalepíme tvé jméno nebo přezdívku na karoserii našeho závoďáku na celou sezónu a přidáme týmovou samolepku.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-
-                    <!-- Odměna 2 -->
-                    <div class="reward-card" onclick="selectReward(1000, 'VIP vstup do depa', 'VIP DEPO', this)">
-                        <div>
-                            <div class="reward-tag">Zákulisí závodů</div>
-                            <div class="reward-price">1 000 Kč</div>
-                            <div class="reward-title">VIP zázemí v boxech během závodu</div>
-                            <div class="reward-desc">Přijď za námi přímo do depa na okruhu! Ukážeme ti auto zblízka, zažiješ atmosféru pitstopů a dáš si s týmem kafe.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-
-                    <!-- Odměna 3 -->
-                    <div class="reward-card" onclick="selectReward(2500, 'Svezení na okruhu', 'SVEZENI OKRUH', this)">
-                        <div>
-                            <div class="reward-tag">Adrenalinový zážitek</div>
-                            <div class="reward-price">2 500 Kč</div>
-                            <div class="reward-title">Svezení v závodním autě na okruhu</div>
-                            <div class="reward-desc">Sedneš si do skořepiny na místo spolujezdce a zažiješ ostrá kola na okruhu (Brno / Most / Mýto) na vlastní kůži.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-
-                    <!-- Odměna 4 -->
-                    <div class="reward-card" onclick="selectReward(4000, 'Logo 30x30 cm na autě', 'LOGO 30X30', this)">
-                        <div>
-                            <div class="reward-tag">Pro firmy a živnostníky</div>
-                            <div class="reward-price">4 000 Kč</div>
-                            <div class="reward-title">Logo 30 &times; 30 cm na voze na celou sezónu</div>
-                            <div class="reward-desc">Umístíme tvé logo (30 &times; 30 cm) na viditelné místo karoserie na všechny závody sezóny + označení na našem Instagramu.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-
-                    <!-- Odměna 5 -->
-                    <div class="reward-card" onclick="selectReward(10000, 'Hlavní partner + Co-drive + VIP', 'PARTNER BALICEK', this)">
-                        <div>
-                            <div class="reward-tag">Kompletní balíček</div>
-                            <div class="reward-price">10 000 Kč</div>
-                            <div class="reward-title">Velké logo + svezení na okruhu + VIP depo</div>
-                            <div class="reward-desc">Výrazné polepy na kapotě/boku vozu, ostré svezení na okruhu, VIP vstup do boxů pro 2 osoby a společné foto s týmem.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-
-                    <!-- Odměna 6 -->
-                    <div class="reward-card" onclick="selectReward(500, 'Kanystr paliva', 'PALIVO', this)">
-                        <div>
-                            <div class="reward-tag">Čistá podpora</div>
-                            <div class="reward-price">500 Kč</div>
-                            <div class="reward-title">Kanystr závodního paliva</div>
-                            <div class="reward-desc">Chceš jen přispět na benzín a pneumatiky? Děkujeme! V QR panelu vpravo si můžeš částku kdykoli upravit podle sebe.</div>
-                        </div>
-                        <div class="reward-select-hint">Vybrat odměnu &rarr;</div>
-                    </div>
-                </div>
-
-                <!-- Pravý QR panel -->
-                <div class="qr-sidebar">
-                    <h3>Rychlá podpora</h3>
-                    <p style="font-size: 0.85rem; color: var(--text-muted);">100 % částky jde bez poplatků týmu.</p>
-
-                    <div class="selected-box">
-                        <small>Vybraná odměna:</small>
-                        <strong id="selected-reward-name">Jméno na autě + samolepka (300 Kč)</strong>
-                    </div>
-
-                    <div class="qr-white-card">
-                        <img id="qr-img" src="" alt="QR Platba">
-                        <div style="font-size: 0.8rem; font-weight: 600;">Naskenuj v mobilní bance</div>
-                        <div class="acc" id="account-display">Účet: 2400000000/2010</div>
-                    </div>
-
-                    <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.45;">
-                        Do zprávy pro příjemce jsme automaticky doplnili kód odměny. Připiš tam prosím svůj <strong>e-mail nebo Instagram</strong>, ať se ti hned ozveme!
+        <!-- =========================================================================
+             PODSTRÁNKA 3: KONTAKT NA TÝM (S IG IKONKAMI)
+             ========================================================================= -->
+        <div id="page-kontakt" class="subpage pt-28 pb-20 lg:pt-32 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="mb-10 border-b border-white/10 pb-6">
+                    <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                        Kontakt na tým
+                    </span>
+                    <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                        Individuální domluva & Sociální sítě
+                    </h2>
+                    <p class="text-gray-400 mt-2 max-w-2xl">
+                        Chcete s námi probrat větší partnerství, zaslat podklady pro logo 30&times;30 cm nebo domluvit termín svezení na okruhu? Ozvěte se nám přímo.
                     </p>
+                </div>
 
-                    <div class="custom-field">
-                        <label for="custom-amount">Jiná částka v Kč:</label>
-                        <input type="number" id="custom-amount" placeholder="Např. 750" min="10" oninput="updateCustomAmount(this.value)">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- E-mail karta -->
+                    <div class="bg-carbon-800 border border-white/10 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-envelope"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase">E-mail</h3>
+                            <p class="text-sm text-gray-400">
+                                Pro firemní partnery, smlouvy, fakturaci a zasílání loga v křivkách.
+                            </p>
+                        </div>
+                        <div class="bg-carbon-900 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-2">
+                            <a href="mailto:info@kubicekmotorsport.cz" id="team-email" class="text-sm font-medium text-white hover:text-racing-orange transition truncate">
+                                info@kubicekmotorsport.cz
+                            </a>
+                            <button type="button" onclick="copyEmail()" id="copy-btn" class="shrink-0 px-3 py-1.5 rounded-lg bg-carbon-800 hover:bg-carbon-700 border border-white/10 text-xs font-medium text-gray-300 transition">
+                                <i class="fa-regular fa-copy mr-1"></i> Kopírovat
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Instagram & Sítě karta -->
+                    <div class="bg-carbon-800 border border-white/10 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl">
+                                <i class="fa-brands fa-instagram"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Instagram & Sítě</h3>
+                            <p class="text-sm text-gray-400">
+                                Sleduj stavbu v dílně, onboardy ze závodů a napiš nám klidně přímo do zpráv (DM).
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3">
+                            <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/60 rounded-xl p-3.5 flex items-center justify-center space-x-2 text-sm font-medium text-white transition">
+                                <i class="fa-brands fa-instagram text-racing-orange text-lg"></i>
+                                <span>Instagram</span>
+                            </a>
+                            <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/60 rounded-xl p-3.5 flex items-center justify-center space-x-2 text-sm font-medium text-white transition">
+                                <i class="fa-brands fa-facebook text-racing-orange text-lg"></i>
+                                <span>Facebook</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Telefon karta -->
+                    <div class="bg-carbon-800 border border-white/10 rounded-2xl p-7 flex flex-col justify-between space-y-6">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-racing-orange/15 text-racing-orange flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white uppercase">Telefon</h3>
+                            <p class="text-sm text-gray-400">
+                                Rychlá domluva ohledně závodního víkendu nebo předání dílů a materiálu.
+                            </p>
+                        </div>
+                        <a href="tel:+420777000000" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/60 rounded-xl p-3.5 flex items-center justify-center space-x-2.5 text-sm font-bold text-white transition">
+                            <i class="fa-solid fa-phone text-racing-orange"></i>
+                            <span>+420 777 000 000</span>
+                        </a>
                     </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- PODSTRÁNKA 3: KONTAKT -->
-    <section id="page-contact" class="subpage">
-        <div class="container">
-            <div class="page-header">
-                <h2>Kontakt</h2>
-                <p>Chceš doladit polepy, termín svezení na okruhu nebo sponzorskou spolupráci? Napiš nám.</p>
-            </div>
-
-            <div class="contact-cards">
-                <div class="contact-card">
-                    <div class="icon-circle">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+        <!-- =========================================================================
+             PODSTRÁNKA 4: FOTOGALERIE (ODSUNUTÁ V MENU BOKEM)
+             ========================================================================= -->
+        <div id="page-galerie" class="subpage pt-28 pb-20 lg:pt-32 lg:pb-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4 border-b border-white/10 pb-6">
+                    <div>
+                        <span class="text-racing-orange font-display font-bold text-xs uppercase tracking-[0.22em]">
+                            Fotogalerie
+                        </span>
+                        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white uppercase mt-2">
+                            Náš tým v akci
+                        </h2>
                     </div>
-                    <h3>Instagram</h3>
-                    <p>Sleduj aktuální dění v garáži, videa z testování a live reporty přímo ze závodů.</p>
-                    <a href="https://instagram.com" target="_blank" class="contact-link">
-                        @kubicekmotorsport &rarr;
-                    </a>
+                    <p class="text-sm text-gray-400">
+                        Kliknutím na fotografii otevřete celý snímek v plném rozlišení.
+                    </p>
                 </div>
 
-                <div class="contact-card">
-                    <div class="icon-circle">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <div onclick="openLightbox(0)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="1.jpg" data-num="1" onerror="handleImgFallback(this)" alt="Fotografie 1" class="w-full h-full object-cover object-[center_78%] group-hover:scale-[1.03] transition duration-500">
                     </div>
-                    <h3>E-mail & Partneři</h3>
-                    <p>Pro firemní partnery, fakturaci, zaslání loga na auto a domluvu termínů na okruhu.</p>
-                    <a href="mailto:info@kubicekmotorsport.cz" class="contact-link">
-                        info@kubicekmotorsport.cz &rarr;
-                    </a>
-                </div>
 
-                <div class="contact-card">
-                    <div class="icon-circle">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                    <div onclick="openLightbox(1)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="2.jpg" data-num="2" onerror="handleImgFallback(this)" alt="Fotografie 2" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
                     </div>
-                    <h3>Základna týmu</h3>
-                    <p>Brno a okolí. Závodíme na českých i evropských okruzích (Brno, Most, Vysoké Mýto).</p>
-                    <a href="javascript:void(0)" onclick="openPage('support')" class="contact-link">
-                        Vybrat odměnu &rarr;
-                    </a>
+
+                    <div onclick="openLightbox(2)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="3.jpg" data-num="3" onerror="handleImgFallback(this)" alt="Fotografie 3" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(3)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="4.jpg" data-num="4" onerror="handleImgFallback(this)" alt="Fotografie 4" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(4)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="5.jpg" data-num="5" onerror="handleImgFallback(this)" alt="Fotografie 5" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(5)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="6.jpg" data-num="6" onerror="handleImgFallback(this)" alt="Fotografie 6" class="w-full h-full object-cover object-[center_68%] group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(6)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="7.jpg" data-num="7" onerror="handleImgFallback(this)" alt="Fotografie 7" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(7)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="8.jpg" data-num="8" onerror="handleImgFallback(this)" alt="Fotografie 8" class="w-full h-full object-cover object-center group-hover:scale-[1.03] transition duration-500">
+                    </div>
+
+                    <div onclick="openLightbox(8)" class="gallery-item aspect-[4/3] rounded-xl overflow-hidden bg-carbon-800 border border-white/10 hover:border-racing-orange/50 cursor-pointer transition shadow-lg group">
+                        <img src="9.jpg" data-num="9" onerror="handleImgFallback(this)" alt="Fotografie 9" class="w-full h-full object-cover object-[center_58%] group-hover:scale-[1.03] transition duration-500">
+                    </div>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- PODSTRÁNKA 4: KOMPLETNÍ GALERIE (ODSUNUTÁ DO OUTU) -->
-    <section id="page-gallery" class="subpage">
-        <div class="container">
-            <div class="page-header">
-                <h2>Kompletní galerie</h2>
-                <p>Všechny momentky z dílny, boxové uličky i závodní dráhy. Kliknutím fotografii zvětšíš.</p>
+    </main>
+
+    <!-- =========================================================================
+         PATIČKA (SE SOCIÁLNÍMI SÍTĚMI)
+         ========================================================================= -->
+    <footer class="border-t border-white/10 py-8 bg-carbon-950">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <div class="flex items-center space-x-2">
+                <span class="w-2.5 h-2.5 bg-racing-orange inline-block transform -skew-x-12"></span>
+                <span class="font-display font-bold text-white tracking-wider">KUBÍČEK <span class="text-racing-orange">MOTORSPORT</span></span>
+                <span>— Tým Bombarďáci</span>
             </div>
 
-            <div class="gallery-grid">
-                <div class="gallery-card" onclick="openLightbox('1.jpeg')"><img src="1.jpeg" alt="Bombarďáci 1" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('2.jpeg')"><img src="2.jpeg" alt="Bombarďáci 2" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('3.jpeg')"><img src="3.jpeg" alt="Bombarďáci 3" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('4.jpeg')"><img src="4.jpeg" alt="Bombarďáci 4" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('5.jpeg')"><img src="5.jpeg" alt="Bombarďáci 5" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('6.jpeg')"><img src="6.jpeg" alt="Bombarďáci 6" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('7.jpeg')"><img src="7.jpeg" alt="Bombarďáci 7" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('8.jpeg')"><img src="8.jpeg" alt="Bombarďáci 8" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('9.jpeg')"><img src="9.jpeg" alt="Bombarďáci 9" loading="lazy"></div>
+            <div class="flex items-center space-x-4">
+                <a href="https://instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-gray-400 hover:text-racing-orange transition text-lg">
+                    <i class="fa-brands fa-instagram"></i>
+                </a>
+                <a href="https://facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="text-gray-400 hover:text-racing-orange transition text-lg">
+                    <i class="fa-brands fa-facebook"></i>
+                </a>
+                <a href="mailto:info@kubicekmotorsport.cz" aria-label="E-mail" class="text-gray-400 hover:text-racing-orange transition text-lg">
+                    <i class="fa-solid fa-envelope"></i>
+                </a>
+                <span class="text-xs text-gray-600">&copy; 2026 Kubíček Motorsport</span>
             </div>
         </div>
-    </section>
-</main>
+    </footer>
 
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" onclick="closeLightbox()">
-    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-    <img id="lightbox-img" src="" alt="Zvětšená fotografie">
-</div>
+    <!-- =========================================================================
+         LIGHTBOX MODÁLNÍ OKNO PRO GALERII
+         ========================================================================= -->
+    <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative max-w-5xl w-full bg-carbon-800 border border-white/15 rounded-2xl overflow-hidden shadow-2xl">
+            <button onclick="closeLightbox()" aria-label="Zavřít náhled" class="absolute top-3 right-3 z-20 w-10 h-10 rounded-full bg-carbon-900/90 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
 
-<footer>
-    <div class="footer-inner">
-        <div>&copy; 2026 <strong>BOMBARĎÁCI</strong> &mdash; Kubíček Motorsport</div>
-        <div class="social-icons">
-            <button class="social-btn" onclick="openPage('gallery')">Galerie (9)</button>
-            <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
-                Instagram
-            </a>
-            <a href="mailto:info@kubicekmotorsport.cz" class="social-btn" aria-label="E-mail">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
-                E-mail
-            </a>
+            <button onclick="changeLightboxImage(-1)" aria-label="Předchozí fotka" class="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-carbon-900/85 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button onclick="changeLightboxImage(1)" aria-label="Další fotka" class="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-carbon-900/85 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+            <div class="bg-black flex items-center justify-center">
+                <img id="lightbox-img" src="" alt="Detail fotografie" class="max-h-[82vh] w-auto object-contain">
+            </div>
+
+            <div class="p-3 sm:px-6 flex items-center justify-between bg-carbon-800 border-t border-white/10">
+                <span class="text-xs font-display font-bold uppercase tracking-wider text-gray-400">Kubíček Motorsport — Tým Bombarďáci</span>
+                <span id="lightbox-counter" class="text-xs text-gray-300 font-display font-semibold">1 / 9</span>
+            </div>
         </div>
     </div>
-    <div class="disclaimer">
-        Studentský amatérský závodní projekt Kubíček Motorsport. Nejsme propojeni s komerčním subjektem Kubíček Racing Shop.
-    </div>
-</footer>
 
-<script>
-    // ==========================================
-    // NASTAVENÍ BANKOVNÍHO ÚČTU PRO QR PLATBU
-    // ==========================================
-    const ACCOUNT_NUMBER = "2400000000"; // <-- ZDE DOPLŇ ČÍSLO ÚČTU
-    const BANK_CODE = "2010";            // <-- ZDE DOPLŇ KÓD BANKY (2010 = Fio)
-    const DISPLAY_IBAN = "CZ6520100000002400000000"; // <-- ZDE DOPLŇ SVŮJ IBAN
+    <!-- =========================================================================
+         JAVASCRIPT LOGIKA
+         ========================================================================= -->
+    <script>
+        // =====================================================================
+        // NASTAVENÍ BANKOVNÍHO ÚČTU PRO QR PLATBU (ZDE DOPLŇTE SVŮJ ÚČET)
+        // =====================================================================
+        const ACCOUNT_NUMBER = "2400000000";
+        const BANK_CODE = "2010";
+        const DISPLAY_IBAN = "CZ6520100000002400000000";
 
-    function openPage(pageName) {
-        document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
-        document.querySelectorAll('.nav-link, .nav-cta').forEach(b => b.classList.remove('active'));
+        // 1. PŘEPÍNÁNÍ PODSTRÁNEK
+        function openSubpage(pageId, scrollTargetId) {
+            document.querySelectorAll('.subpage').forEach(p => p.classList.remove('active'));
+            const targetPage = document.getElementById('page-' + pageId);
+            if (targetPage) targetPage.classList.add('active');
 
-        document.getElementById('page-' + pageName).classList.add('active');
-        const activeBtn = document.getElementById('nav-' + pageName);
-        if (activeBtn) activeBtn.classList.add('active');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+            // Zvýraznění aktivní položky v menu
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.classList.remove('text-white', 'bg-white/10');
+                btn.classList.add('text-gray-300');
+            });
+            const activeTab = document.querySelector(`.nav-tab[data-nav="${pageId}"]`);
+            if (activeTab && pageId !== 'podpora') {
+                activeTab.classList.add('text-white', 'bg-white/10');
+                activeTab.classList.remove('text-gray-300', 'text-gray-500');
+            }
 
-    function generateQR(amount, label, msgCode) {
-        const cleanAmount = Math.max(1, Number(amount) || 300);
-        const msg = `BOMBARDACI - ${msgCode || 'PODPORA'}`;
-        const spayd = `SPD*1.0*ACC:${DISPLAY_IBAN}*AM:${cleanAmount}.00*CC:CZK*MSG:${msg}`;
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(spayd)}`;
-        
-        document.getElementById('qr-img').src = qrUrl;
-        document.getElementById('selected-reward-name').textContent = `${label} (${cleanAmount.toLocaleString('cs-CZ')} Kč)`;
-        document.getElementById('account-display').textContent = `Účet: ${ACCOUNT_NUMBER}/${BANK_CODE}`;
-    }
+            // Zavření mobilního menu
+            document.getElementById('mobile-menu').classList.add('hidden');
 
-    function selectReward(amount, label, msgCode, cardElement) {
-        document.querySelectorAll('.reward-card').forEach(c => c.classList.remove('selected'));
-        cardElement.classList.add('selected');
-        document.getElementById('custom-amount').value = '';
-        generateQR(amount, label, msgCode);
-    }
-
-    function updateCustomAmount(val) {
-        document.querySelectorAll('.reward-card').forEach(c => c.classList.remove('selected'));
-        if (val && Number(val) > 0) {
-            generateQR(val, 'Vlastní příspěvek', 'VLASTNI CASTKA');
+            if (scrollTargetId) {
+                setTimeout(() => {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) el.scrollIntoView({ behavior: 'smooth' });
+                }, 40);
+            } else {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
         }
-    }
 
-    function openLightbox(src) {
-        document.getElementById('lightbox-img').src = src;
-        document.getElementById('lightbox').classList.add('open');
-    }
+        // 2. QR GENERÁTOR PRO ODMĚNY
+        function generateQR(amount, label, msgCode) {
+            const cleanAmount = Math.max(1, Number(amount) || 300);
+            const msg = `BOMBARDACI - ${msgCode || 'PODPORA'}`;
+            const spayd = `SPD*1.0*ACC:${DISPLAY_IBAN}*AM:${cleanAmount}.00*CC:CZK*MSG:${msg}`;
+            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(spayd)}`;
 
-    function closeLightbox() {
-        document.getElementById('lightbox').classList.remove('open');
-    }
+            document.getElementById('qr-img').src = qrUrl;
+            document.getElementById('selected-reward-name').textContent = `${label} (${cleanAmount.toLocaleString('cs-CZ')} Kč)`;
+            document.getElementById('account-display').textContent = `Účet: ${ACCOUNT_NUMBER}/${BANK_CODE}`;
+        }
 
-    // Výchozí odměna při načtení
-    generateQR(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE');
-</script>
+        function selectReward(amount, label, msgCode, cardElement) {
+            document.querySelectorAll('.reward-card').forEach(c => {
+                c.classList.remove('border-2', 'border-racing-orange');
+                c.classList.add('border', 'border-white/10');
+            });
+            cardElement.classList.remove('border', 'border-white/10');
+            cardElement.classList.add('border-2', 'border-racing-orange');
 
+            document.getElementById('custom-amount').value = '';
+            generateQR(amount, label, msgCode);
+        }
+
+        function updateCustomAmount(val) {
+            document.querySelectorAll('.reward-card').forEach(c => {
+                c.classList.remove('border-2', 'border-racing-orange');
+                c.classList.add('border', 'border-white/10');
+            });
+            if (val && Number(val) > 0) {
+                generateQR(val, 'Vlastní příspěvek', 'VLASTNI CASTKA');
+            }
+        }
+
+        // 3. AUTOMATICKÝ FALLBACK PRO FOTKY (1.jpg -> 1.jpeg -> zástupný obrázek)
+        function handleImgFallback(imgEl) {
+            const num = imgEl.getAttribute('data-num');
+            const stage = imgEl.getAttribute('data-fallback-stage') || '0';
+
+            if (stage === '0' && num) {
+                imgEl.setAttribute('data-fallback-stage', '1');
+                imgEl.src = `${num}.jpeg`;
+            } else {
+                imgEl.onerror = null;
+                imgEl.src = `https://placehold.co/900x650/141419/ff4d00?text=Kubicek+Motorsport+(Foto+${num || ''})`;
+            }
+        }
+
+        // 4. MOBILNÍ NAVIGACE
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 5. LIGHTBOX GALERIE
+        const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+        let currentImageIndex = 0;
+
+        function openLightbox(index) {
+            currentImageIndex = index;
+            updateLightboxContent();
+            document.getElementById('lightbox').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        function changeLightboxImage(direction) {
+            currentImageIndex = (currentImageIndex + direction + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const card = galleryItems[currentImageIndex];
+            const img = card.querySelector('img');
+
+            document.getElementById('lightbox-img').src = img.src;
+            document.getElementById('lightbox-counter').textContent = `${currentImageIndex + 1} / ${galleryItems.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox.classList.contains('hidden')) return;
+            if (e.key === 'Escape') closeLightbox();
+            if (e.key === 'ArrowRight') changeLightboxImage(1);
+            if (e.key === 'ArrowLeft') changeLightboxImage(-1);
+        });
+
+        // 6. KOPÍROVÁNÍ E-MAILU DO SCHRÁNKY
+        function copyEmail() {
+            const emailText = document.getElementById('team-email').textContent.trim();
+            const tempInput = document.createElement('input');
+            tempInput.value = emailText;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const btn = document.getElementById('copy-btn');
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = '<i class="fa-solid fa-check text-emerald-400 mr-1"></i> Zkopírováno';
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+            }, 2000);
+        }
+
+        // Inicializace výchozí odměny
+        generateQR(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE');
+    </script>
 </body>
 </html>
