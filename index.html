@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KUBÍČEK MOTORSPORT | Tým Bombarďáci</title>
-    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombarďáci. Představení projektu, možnosti spolupráce a podpora přes crowdfunding.">
+    <meta name="description" content="Studentský vytrvalostní motorsportový projekt Kubíček Motorsport – tým Bombarďáci. Představení projektu, možnosti spolupráce a podpora.">
     
     <!-- Google Fonts: Chakra Petch & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,7 +44,6 @@
     </script>
 
     <style>
-        /* Jemná karbonová mřížka na pozadí */
         .bg-carbon-grid {
             background-color: #0b0b0e;
             background-image: 
@@ -53,12 +52,10 @@
             background-size: 36px 36px;
         }
 
-        /* Zkosené závodní rohy tlačítek */
         .clip-racing {
             clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
         }
 
-        /* Přepínání podstránek */
         .subpage {
             display: none;
         }
@@ -75,11 +72,10 @@
 <body class="bg-carbon-grid text-gray-200 font-sans antialiased selection:bg-racing-orange selection:text-white overflow-x-hidden flex flex-col min-h-screen">
 
     <!-- =========================================================================
-         HORNÍ NAVIGAČNÍ LIŠTA (PODSTRÁNKY + VELKÉ TLAČÍTKO PODPOŘIT)
+         HORNÍ NAVIGAČNÍ LIŠTA
          ========================================================================= -->
     <header class="fixed top-0 inset-x-0 z-40 bg-carbon-950/90 backdrop-blur-md border-b border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
-            <!-- Logo / Název stáje -->
             <button type="button" onclick="openSubpage('home')" class="flex items-center space-x-2.5 text-left group">
                 <span class="w-3 h-3 bg-racing-orange inline-block transform -skew-x-12 group-hover:scale-110 transition"></span>
                 <div>
@@ -127,7 +123,7 @@
         <div id="mobile-menu" class="hidden md:hidden bg-carbon-900 border-b border-white/10 px-4 py-4 space-y-2">
             <button type="button" onclick="openSubpage('home')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-white bg-white/5">Úvod & O nás</button>
             <button type="button" onclick="openSubpage('home', 'co-nabizime')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Co nabízíme partnerům</button>
-            <button type="button" onclick="openSubpage('podpora')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-racing-orange">Podpořit nás (Odměny)</button>
+            <button type="button" onclick="openSubpage('podpora')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-racing-orange">Podpořit nás & Svezení</button>
             <button type="button" onclick="openSubpage('kontakt')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display font-bold text-sm uppercase text-gray-300">Kontakt</button>
             <button type="button" onclick="openSubpage('galerie')" class="mobile-nav-link block w-full text-left px-3 py-2.5 rounded-lg font-display text-xs uppercase text-gray-500">Galerie (9 fotek)</button>
         </div>
@@ -168,14 +164,14 @@
                                 Jsme parta studentů a nadšenců do motorsportu, která vlastníma rukama staví závodní speciál a vyráží na vytrvalostní okruhové závody. Spojujeme poctivou práci v dílně, týmového ducha a radost z rychlosti.
                             </p>
 
+                            <!-- Dvě hlavní lákadla vedle sebe -->
                             <div class="flex flex-col sm:flex-row gap-3.5 pt-1">
-                                <!-- HLAVNÍ TLAČÍTKO NA PODSTRÁNKU PODPOŘIT NÁS -->
-                                <button type="button" onclick="openSubpage('podpora')" class="clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-4 transition text-center shadow-lg shadow-racing-orange/25">
-                                    <i class="fa-solid fa-flag-checkered mr-2"></i>Podpořit projekt (Odměny)
+                                <button type="button" onclick="openSubpage('podpora', 'karta-stint')" class="clip-racing bg-racing-orange hover:bg-racing-orangeHover text-white font-display font-bold text-sm uppercase tracking-wider px-7 py-4 transition text-center shadow-lg shadow-racing-orange/25">
+                                    <i class="fa-solid fa-helmet-safety mr-2"></i>Svez se v našem autě
                                 </button>
-                                <a href="#co-nabizime" class="clip-racing bg-carbon-800 hover:bg-carbon-700 border border-white/15 text-white font-display font-semibold text-sm uppercase tracking-wider px-7 py-4 transition text-center">
-                                    Staňte se partnerem
-                                </a>
+                                <button type="button" onclick="openSubpage('podpora')" class="clip-racing bg-carbon-800 hover:bg-carbon-700 border border-white/15 text-white font-display font-semibold text-sm uppercase tracking-wider px-7 py-4 transition text-center">
+                                    <i class="fa-solid fa-flag-checkered mr-2 text-racing-orange"></i>Podpořit projekt
+                                </button>
                             </div>
 
                             <div class="grid grid-cols-3 gap-4 pt-5 border-t border-white/10">
@@ -328,10 +324,10 @@
                                 <i class="fa-solid fa-helmet-safety"></i>
                             </div>
                             <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                Zážitky v depu & spolujízda
+                                Spolujízda & závodní stint
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Možnost nahlédnout přímo do našeho zázemí během závodního dne, zažít atmosféru v boxech nebo se svézt na místě spolujezdce při testování.
+                                Možnost svést se v našem speciálu nebo rovnou absolvovat celý ostrý závodní stint na místě spolujezdce přímo při vytrvalostním závodě.
                             </p>
                         </div>
 
@@ -343,7 +339,7 @@
                                 Studentská komunita
                             </h3>
                             <p class="text-sm text-gray-400 leading-relaxed">
-                                Přímé propojení vaší firmy s aktivními studenty technických oborů, prezentace na našem webu i možnost přistavení vozu na vaše firemní akce.
+                                Přímé propojení vaší firmy s aktivními studenty technických oborů, prezentace na našem webu i možnost bartrové spolupráce.
                             </p>
                         </div>
                     </div>
@@ -356,10 +352,10 @@
                             </div>
                             <div>
                                 <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase">
-                                    Vyberte si svou odměnu za podporu týmu
+                                    Vyberte si svou odměnu nebo svezení
                                 </h3>
                                 <p class="text-sm sm:text-base text-gray-300 mt-1 max-w-3xl">
-                                    Podpořte nás napřímo bez provizí třetím stranám – od jména na autě přes VIP vstup do depa až po <strong>ostrý zážitek na místě spolujezdce přímo na okruhu</strong> nebo <strong>logo 30&times;30 cm na voze</strong>.
+                                    Podpořte nás napřímo bez prostředníků – od @IG na autě přes 15minutové svezení až po <strong>ostrý 30–60minutový závodní stint spolujezdce</strong> nebo <strong>logo 30&times;30 cm</strong>.
                                 </p>
                             </div>
                         </div>
@@ -372,7 +368,7 @@
         </div>
 
         <!-- =========================================================================
-             PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY + QR PLATBA)
+             PODSTRÁNKA 2: PODPOŘIT NÁS & SVEZENÍ (CROWDFUNDING ODMĚNY)
              ========================================================================= -->
         <div id="page-podpora" class="subpage pt-28 pb-20 lg:pt-32 lg:pb-28">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -385,7 +381,7 @@
                             Vyberte si, co za podporu dostanete
                         </h2>
                         <p class="text-gray-400 mt-2 max-w-2xl">
-                            100 % vašeho příspěvku jde přímo na pneumatiky, palivo a startovné týmu Bombarďáci. Klikněte na odměnu a vpravo se ihned vygeneruje QR kód.
+                            100 % vašeho příspěvku jde přímo na pneumatiky, palivo a startovné týmu Bombarďáci. Klikněte na vybranou kartu a okamžitě se vám zobrazí QR kód k platbě.
                         </p>
                     </div>
                     <button type="button" onclick="openSubpage('home')" class="self-start md:self-auto text-xs font-display font-bold uppercase tracking-wider text-gray-400 hover:text-white transition">
@@ -397,64 +393,67 @@
                     <!-- Levá strana: Karty odměn -->
                     <div class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
                         
-                        <!-- Odměna 1 -->
-                        <div onclick="selectReward(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE', this)" class="reward-card cursor-pointer bg-carbon-800 border-2 border-racing-orange rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                        <!-- HLAVNÍ PECKA: Ostrý závodní stint (10 000 Kč) -->
+                        <div id="karta-stint" onclick="selectReward(10000, 'Ostrý závodní stint spolujezdce (30–60 min)', 'ZAVODNI STINT', this)" class="reward-card sm:col-span-2 cursor-pointer bg-gradient-to-br from-carbon-800 via-carbon-800 to-carbon-900 border-2 border-racing-orange rounded-2xl p-6 sm:p-7 flex flex-col justify-between transition hover:bg-carbon-700/70 shadow-xl shadow-racing-orange/10">
+                            <div>
+                                <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                                    <span class="inline-flex items-center bg-racing-orange/20 text-racing-orange px-3 py-1 rounded-full text-[11px] font-display font-bold uppercase tracking-widest">
+                                        <i class="fa-solid fa-fire mr-1.5"></i> Hlavní zážitek • Limitovaná kapacita
+                                    </span>
+                                    <span class="font-display font-bold text-2xl sm:text-3xl text-white">10 000 Kč</span>
+                                </div>
+                                <h3 class="font-display font-bold text-xl sm:text-2xl text-white uppercase mb-2">
+                                    Ostrý závodní stint na místě spolujezdce (30–60 minut)
+                                </h3>
+                                <p class="text-sm sm:text-base text-gray-300 leading-relaxed">
+                                    Žádná vyhlídková projížďka. Kvůli tobě namontujeme do závoďáku druhou skořepinu a pojedeš s námi <strong>celý ostrý závodní stint v délce 30–60 minut</strong> přímo při závodě. Zažiješ ostré tempo, souboje na trati i pitstop v boxech, protože během stintu kvůli tobě nezastavujeme!
+                                </p>
+                            </div>
+                            <div class="pt-4 mt-5 border-t border-white/10 flex items-center justify-between text-xs font-display font-bold uppercase tracking-wider text-racing-orange">
+                                <span><i class="fa-solid fa-qrcode mr-1.5"></i> Klikni a zobraz QR kód</span>
+                                <span>Max. 1 místo na závod ➔</span>
+                            </div>
+                        </div>
+
+                        <!-- Odměna: @IG / jméno na autě (700 Kč) -->
+                        <div onclick="selectReward(700, 'Tvé @IG nebo jméno na autě', 'IG NA AUTE', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
                             <div>
                                 <div class="flex items-center justify-between mb-3">
                                     <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Fanouškovský základ</span>
-                                    <span class="font-display font-bold text-2xl text-white">300 Kč</span>
+                                    <span class="font-display font-bold text-2xl text-white">700 Kč</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    Tvé jméno přímo na autě
+                                    Tvé @IG nebo jméno přímo na autě
                                 </h3>
                                 <p class="text-sm text-gray-400 leading-relaxed">
-                                    Nalepíme tvé jméno nebo přezdívku na karoserii našeho závodního speciálu na celou sezónu a přidáme týmovou samolepku.
-                                </p>
-                            </div>
-                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-racing-orange">
-                                <i class="fa-solid fa-check-circle mr-1.5"></i> Vybrat tuto odměnu
-                            </div>
-                        </div>
-
-                        <!-- Odměna 2 -->
-                        <div onclick="selectReward(1000, 'VIP vstup do depa během závodu', 'VIP DEPO', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
-                            <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Zákulisí závodů</span>
-                                    <span class="font-display font-bold text-2xl text-white">1 000 Kč</span>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    VIP zázemí v boxech na okruhu
-                                </h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">
-                                    Přijď za námi přímo do depa během závodního dne! Prohlédneš si auto zblízka, zažiješ atmosféru pitstopů a dáš si s týmem kafe.
+                                    Hodíme tvůj Instagram handle, přezdívku nebo jméno přímo na karoserii našeho závodního speciálu na celou sezónu.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
-                                Vybrat tuto odměnu ➔
+                                Vybrat & zobrazit QR ➔
                             </div>
                         </div>
 
-                        <!-- Odměna 3 -->
-                        <div onclick="selectReward(2500, 'Svezení na okruhu (Co-drive)', 'SVEZENI OKRUH', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                        <!-- Odměna: Svezení 15 min (3 500 Kč) -->
+                        <div onclick="selectReward(3500, 'Svezení v závodním speciálu (15 min)', 'SVEZENI 15 MIN', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
                             <div>
                                 <div class="flex items-center justify-between mb-3">
-                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Adrenalinový zážitek</span>
-                                    <span class="font-display font-bold text-2xl text-white">2 500 Kč</span>
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Zážitková jízda</span>
+                                    <span class="font-display font-bold text-2xl text-white">3 500 Kč</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    Svezení v autě přímo na okruhu
+                                    Svezení v závodním autě (15 minut)
                                 </h3>
                                 <p class="text-sm text-gray-400 leading-relaxed">
-                                    Sedneš si do závodní skořepiny na místo spolujezdce a zažiješ ostrá kola na okruhu (Brno / Most / Vysoké Mýto) na vlastní kůži.
+                                    15minutová zážitková projížďka na sedadle spolujezdce v našem ostrém speciálu. Ideální příležitost zažít zvuk, podvozek a atmosféru závoďáku na vlastní kůži.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
-                                Vybrat tuto odměnu ➔
+                                Vybrat & zobrazit QR ➔
                             </div>
                         </div>
 
-                        <!-- Odměna 4 -->
+                        <!-- Odměna: Logo 30x30 cm (4 000 Kč) -->
                         <div onclick="selectReward(4000, 'Logo 30x30 cm na autě', 'LOGO 30X30', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
                             <div>
                                 <div class="flex items-center justify-between mb-3">
@@ -462,59 +461,56 @@
                                     <span class="font-display font-bold text-2xl text-white">4 000 Kč</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    Logo 30 &times; 30 cm na voze (celá sezóna)
+                                    Logo 30 &times; 30 cm na autě (celá sezóna)
                                 </h3>
                                 <p class="text-sm text-gray-400 leading-relaxed">
                                     Umístíme vaše logo (30 &times; 30 cm) na viditelné místo karoserie na všechny závody sezóny + představení a označení na Instagramu.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
-                                Vybrat tuto odměnu ➔
+                                Vybrat & zobrazit QR ➔
                             </div>
                         </div>
 
-                        <!-- Odměna 5 -->
-                        <div onclick="selectReward(10000, 'Hlavní partner + Co-drive + VIP', 'PARTNER BALICEK', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                        <!-- Odměna: Ragebait jen pro Pražáky (2 900 Kč) -->
+                        <div onclick="selectReward(2900, 'Garážový detox (jen pro Pražáky)', 'GARAZ PRAZAK', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
                             <div>
                                 <div class="flex items-center justify-between mb-3">
-                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Kompletní balíček</span>
-                                    <span class="font-display font-bold text-2xl text-white">10 000 Kč</span>
+                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-orange">Výhradně jen pro Pražáky</span>
+                                    <span class="font-display font-bold text-2xl text-white">2 900 Kč</span>
                                 </div>
                                 <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    Velké logo + svezení na okruhu + VIP depo
+                                    Garážový detox: Poznej reálnou práci
                                 </h3>
                                 <p class="text-sm text-gray-400 leading-relaxed">
-                                    Výrazné polepy na kapotě či boku vozu, ostré svezení na okruhu, VIP vstup do boxů pro 2 osoby a společné foto s týmem.
+                                    Už tě nebaví cally, tabulky a čistý ruce v kavárně? Přijeď k nám do garáže na exkurzi do reality! Půjčíme ti montérky, necháme tě obout gumy, vydrbat disky a podávat klíče. Odvezeš si šmír za nehty, bolavý záda a teplý pivo z dílny.
                                 </p>
                             </div>
                             <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
-                                Vybrat tuto odměnu ➔
+                                Vybrat & zobrazit QR ➔
                             </div>
                         </div>
 
-                        <!-- Odměna 6 -->
-                        <div onclick="selectReward(500, 'Kanystr závodního paliva', 'PALIVO', this)" class="reward-card cursor-pointer bg-carbon-800 border border-white/10 hover:border-racing-orange/60 rounded-2xl p-6 flex flex-col justify-between transition hover:bg-carbon-700/70">
+                        <!-- Odměna: Velký polep auta (Individuálně -> Kontakt) -->
+                        <div onclick="openSubpage('kontakt')" class="sm:col-span-2 cursor-pointer bg-carbon-800/80 border border-white/15 hover:border-racing-orange rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 transition hover:bg-carbon-700/60">
                             <div>
-                                <div class="flex items-center justify-between mb-3">
-                                    <span class="text-[11px] font-display font-bold uppercase tracking-widest text-gray-400">Čistá podpora</span>
-                                    <span class="font-display font-bold text-2xl text-white">500 Kč</span>
-                                </div>
-                                <h3 class="font-display font-bold text-lg text-white uppercase mb-2">
-                                    Kanystr závodního paliva
+                                <span class="text-[11px] font-display font-bold uppercase tracking-widest text-racing-yellow">Hlavní partnerství & polep vozu</span>
+                                <h3 class="font-display font-bold text-lg sm:text-xl text-white uppercase mt-1">
+                                    Velké logo / polep většiny auta na míru
                                 </h3>
-                                <p class="text-sm text-gray-400 leading-relaxed">
-                                    Chceš jen přispět na benzín a gumy? Děkujeme! V panelu vpravo si můžeš částku kdykoli upravit podle sebe.
+                                <p class="text-sm text-gray-400 mt-1 max-w-2xl">
+                                    Chcete obsadit celou kapotu, boky vozu, týmový stan nebo se domluvit na bartrové spolupráci? Tohle řešíme individuálně na míru.
                                 </p>
                             </div>
-                            <div class="pt-4 mt-4 border-t border-white/10 text-xs font-display font-bold uppercase tracking-wider text-gray-300">
-                                Vybrat tuto odměnu ➔
-                            </div>
+                            <span class="shrink-0 clip-racing bg-carbon-900 border border-white/15 text-white font-display font-bold text-xs uppercase tracking-wider px-5 py-3.5 text-center">
+                                Domluvit v kontaktu ➔
+                            </span>
                         </div>
 
                     </div>
 
-                    <!-- Pravá strana: QR Platba -->
-                    <div class="lg:col-span-4 lg:sticky lg:top-28 bg-carbon-800 border-2 border-racing-orange/60 rounded-2xl p-6 sm:p-7 shadow-2xl">
+                    <!-- Pravá strana: Desktop QR panel (na mobilu se navíc otevírá okamžitý pop-up) -->
+                    <div class="hidden lg:block lg:col-span-4 lg:sticky lg:top-28 bg-carbon-800 border-2 border-racing-orange/60 rounded-2xl p-6 sm:p-7 shadow-2xl">
                         <span class="text-[11px] font-display font-bold uppercase tracking-[0.2em] text-racing-orange">
                             Okamžitá platba bez poplatků
                         </span>
@@ -525,7 +521,7 @@
                         <div class="bg-carbon-900 border border-white/10 rounded-xl p-3.5 my-4">
                             <div class="text-[11px] uppercase tracking-wider text-gray-400">Vybraná odměna:</div>
                             <div id="selected-reward-name" class="font-display font-bold text-base text-white mt-0.5">
-                                Jméno na autě + samolepka (300 Kč)
+                                Ostrý závodní stint (10 000 Kč)
                             </div>
                         </div>
 
@@ -544,7 +540,7 @@
                             <label for="custom-amount" class="block text-xs font-display uppercase tracking-wider text-gray-400 mb-1.5">
                                 Jiná částka v Kč:
                             </label>
-                            <input type="number" id="custom-amount" placeholder="Např. 750" min="10" oninput="updateCustomAmount(this.value)" class="w-full bg-carbon-900 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-orange">
+                            <input type="number" id="custom-amount" placeholder="Např. 500" min="10" oninput="updateCustomAmount(this.value)" class="w-full bg-carbon-900 border border-white/15 rounded-lg px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-racing-orange">
                         </div>
                     </div>
                 </div>
@@ -552,7 +548,7 @@
         </div>
 
         <!-- =========================================================================
-             PODSTRÁNKA 3: KONTAKT NA TÝM (S IG IKONKAMI)
+             PODSTRÁNKA 3: KONTAKT NA TÝM
              ========================================================================= -->
         <div id="page-kontakt" class="subpage pt-28 pb-20 lg:pt-32 lg:pb-28">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -564,7 +560,7 @@
                         Individuální domluva & Sociální sítě
                     </h2>
                     <p class="text-gray-400 mt-2 max-w-2xl">
-                        Chcete s námi probrat větší partnerství, zaslat podklady pro logo 30&times;30 cm nebo domluvit termín svezení na okruhu? Ozvěte se nám přímo.
+                        Chcete s námi probrat velký polep auta, zaslat podklady pro logo 30&times;30 cm nebo domluvit termín svezení? Ozvěte se nám přímo.
                     </p>
                 </div>
 
@@ -577,7 +573,7 @@
                             </div>
                             <h3 class="font-display font-bold text-xl text-white uppercase">E-mail</h3>
                             <p class="text-sm text-gray-400">
-                                Pro firemní partnery, smlouvy, fakturaci a zasílání loga v křivkách.
+                                Pro firemní partnery, velké polepy vozu, fakturaci a zasílání loga v křivkách.
                             </p>
                         </div>
                         <div class="bg-carbon-900 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-2">
@@ -621,7 +617,7 @@
                             </div>
                             <h3 class="font-display font-bold text-xl text-white uppercase">Telefon</h3>
                             <p class="text-sm text-gray-400">
-                                Rychlá domluva ohledně závodního víkendu nebo předání dílů a materiálu.
+                                Rychlá domluva ohledně závodního víkendu, polepů nebo předání dílů.
                             </p>
                         </div>
                         <a href="tel:+420777000000" class="bg-carbon-900 border border-white/10 hover:border-racing-orange/60 rounded-xl p-3.5 flex items-center justify-center space-x-2.5 text-sm font-bold text-white transition">
@@ -695,7 +691,42 @@
     </main>
 
     <!-- =========================================================================
-         PATIČKA (SE SOCIÁLNÍMI SÍTĚMI)
+         OKAMŽITÉ QR MODÁLNÍ OKNO PRO MOBILY (PO KLIKNUTÍ NA JAKOUKOLIV ODMĚNU)
+         ========================================================================= -->
+    <div id="qr-modal" onclick="closeQrModal()" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-sm flex items-center justify-center p-4">
+        <div onclick="event.stopPropagation()" class="relative w-full max-w-sm bg-carbon-800 border-2 border-racing-orange rounded-2xl p-6 shadow-2xl">
+            <button type="button" onclick="closeQrModal()" aria-label="Zavřít QR platbu" class="absolute top-3.5 right-3.5 w-9 h-9 rounded-full bg-carbon-900 hover:bg-racing-orange text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="text-[10px] font-display font-bold uppercase tracking-[0.2em] text-racing-orange">
+                Okamžitá QR Platba
+            </span>
+            <h3 id="modal-reward-name" class="font-display font-bold text-lg text-white uppercase mt-1 pr-8 leading-snug">
+                Ostrý závodní stint (10 000 Kč)
+            </h3>
+
+            <div class="bg-white rounded-xl p-4 text-center my-4">
+                <img id="modal-qr-img" src="" alt="QR Platba" class="w-48 h-48 mx-auto">
+                <div class="text-xs font-bold text-gray-900 mt-2">Naskenuj nebo ulož v mobilní bance</div>
+                <div id="modal-account-display" class="text-xs font-mono text-gray-600 mt-0.5">Účet: 2400000000/2010</div>
+            </div>
+
+            <p class="text-xs text-gray-300 leading-relaxed mb-3">
+                Do zprávy pro příjemce jsme doplnili kód odměny. Připiš tam svůj <strong class="text-white">@Instagram nebo e-mail</strong>, ať se ti hned ozveme!
+            </p>
+
+            <div class="pt-3 border-t border-white/10">
+                <label for="modal-custom-amount" class="block text-[11px] font-display uppercase tracking-wider text-gray-400 mb-1">
+                    Upravit částku v Kč:
+                </label>
+                <input type="number" id="modal-custom-amount" placeholder="Např. 500" min="10" oninput="updateCustomAmount(this.value)" class="w-full bg-carbon-900 border border-white/15 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-racing-orange">
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================================
+         PATIČKA
          ========================================================================= -->
     <footer class="border-t border-white/10 py-8 bg-carbon-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-gray-500">
@@ -764,7 +795,6 @@
             const targetPage = document.getElementById('page-' + pageId);
             if (targetPage) targetPage.classList.add('active');
 
-            // Zvýraznění aktivní položky v menu
             document.querySelectorAll('.nav-tab').forEach(btn => {
                 btn.classList.remove('text-white', 'bg-white/10');
                 btn.classList.add('text-gray-300');
@@ -775,7 +805,6 @@
                 activeTab.classList.remove('text-gray-300', 'text-gray-500');
             }
 
-            // Zavření mobilního menu
             document.getElementById('mobile-menu').classList.add('hidden');
 
             if (scrollTargetId) {
@@ -788,16 +817,22 @@
             }
         }
 
-        // 2. QR GENERÁTOR PRO ODMĚNY
+        // 2. QR GENERÁTOR (SYNCHRONIZUJE DESKTOP PANEL I MOBILNÍ POP-UP)
         function generateQR(amount, label, msgCode) {
-            const cleanAmount = Math.max(1, Number(amount) || 300);
+            const cleanAmount = Math.max(1, Number(amount) || 700);
             const msg = `BOMBARDACI - ${msgCode || 'PODPORA'}`;
             const spayd = `SPD*1.0*ACC:${DISPLAY_IBAN}*AM:${cleanAmount}.00*CC:CZK*MSG:${msg}`;
             const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(spayd)}`;
+            const summaryText = `${label} (${cleanAmount.toLocaleString('cs-CZ')} Kč)`;
+            const accText = `Účet: ${ACCOUNT_NUMBER}/${BANK_CODE}`;
 
             document.getElementById('qr-img').src = qrUrl;
-            document.getElementById('selected-reward-name').textContent = `${label} (${cleanAmount.toLocaleString('cs-CZ')} Kč)`;
-            document.getElementById('account-display').textContent = `Účet: ${ACCOUNT_NUMBER}/${BANK_CODE}`;
+            document.getElementById('selected-reward-name').textContent = summaryText;
+            document.getElementById('account-display').textContent = accText;
+
+            document.getElementById('modal-qr-img').src = qrUrl;
+            document.getElementById('modal-reward-name').textContent = summaryText;
+            document.getElementById('modal-account-display').textContent = accText;
         }
 
         function selectReward(amount, label, msgCode, cardElement) {
@@ -809,7 +844,13 @@
             cardElement.classList.add('border-2', 'border-racing-orange');
 
             document.getElementById('custom-amount').value = '';
+            document.getElementById('modal-custom-amount').value = '';
             generateQR(amount, label, msgCode);
+
+            // Na mobilu a tabletu (šířka pod 1024px) otevře okamžitě QR modální okno
+            if (window.innerWidth < 1024) {
+                openQrModal();
+            }
         }
 
         function updateCustomAmount(val) {
@@ -817,12 +858,25 @@
                 c.classList.remove('border-2', 'border-racing-orange');
                 c.classList.add('border', 'border-white/10');
             });
+            document.getElementById('custom-amount').value = val;
+            document.getElementById('modal-custom-amount').value = val;
+
             if (val && Number(val) > 0) {
                 generateQR(val, 'Vlastní příspěvek', 'VLASTNI CASTKA');
             }
         }
 
-        // 3. AUTOMATICKÝ FALLBACK PRO FOTKY (1.jpg -> 1.jpeg -> zástupný obrázek)
+        function openQrModal() {
+            document.getElementById('qr-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeQrModal() {
+            document.getElementById('qr-modal').classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // 3. FALLBACK PRO FOTKY
         function handleImgFallback(imgEl) {
             const num = imgEl.getAttribute('data-num');
             const stage = imgEl.getAttribute('data-fallback-stage') || '0';
@@ -873,6 +927,10 @@
         }
 
         document.addEventListener('keydown', (e) => {
+            if (!document.getElementById('qr-modal').classList.contains('hidden') && e.key === 'Escape') {
+                closeQrModal();
+                return;
+            }
             const lightbox = document.getElementById('lightbox');
             if (lightbox.classList.contains('hidden')) return;
             if (e.key === 'Escape') closeLightbox();
@@ -880,7 +938,7 @@
             if (e.key === 'ArrowLeft') changeLightboxImage(-1);
         });
 
-        // 6. KOPÍROVÁNÍ E-MAILU DO SCHRÁNKY
+        // 6. KOPÍROVÁNÍ E-MAILU
         function copyEmail() {
             const emailText = document.getElementById('team-email').textContent.trim();
             const tempInput = document.createElement('input');
@@ -898,8 +956,8 @@
             }, 2000);
         }
 
-        // Inicializace výchozí odměny
-        generateQR(300, 'Jméno na autě + samolepka', 'JMENO NA AUTE');
+        // Výchozí odměna při načtení
+        generateQR(10000, 'Ostrý závodní stint spolujezdce (30–60 min)', 'ZAVODNI STINT');
     </script>
 </body>
 </html>
