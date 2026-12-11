@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BOMBARDÁCI | Kubíček Motorsport</title>
+    <title>BOMBARĎÁCI | Kubíček Motorsport</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
@@ -25,6 +25,10 @@
             padding: 0;
         }
 
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
             background-color: var(--bg-dark);
             color: var(--text-main);
@@ -35,7 +39,7 @@
             flex-direction: column;
         }
 
-        /* Horní lišta s podstránkami */
+        /* Horní navigace */
         header {
             position: sticky;
             top: 0;
@@ -85,7 +89,7 @@
         .nav-menu {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.4rem;
             flex-wrap: wrap;
         }
 
@@ -93,10 +97,10 @@
             background: transparent;
             border: 1px solid transparent;
             color: var(--text-muted);
-            padding: 0.55rem 1rem;
+            padding: 0.5rem 0.95rem;
             border-radius: 6px;
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             cursor: pointer;
             transition: all 0.2s;
         }
@@ -112,11 +116,20 @@
             border-color: var(--border);
         }
 
+        .nav-link.muted-link {
+            opacity: 0.65;
+            font-weight: 400;
+        }
+
+        .nav-link.muted-link:hover {
+            opacity: 1;
+        }
+
         .nav-cta {
             background: var(--accent);
             color: #fff;
             border: none;
-            padding: 0.6rem 1.3rem;
+            padding: 0.6rem 1.35rem;
             border-radius: 6px;
             font-family: 'Oswald', sans-serif;
             font-size: 0.98rem;
@@ -125,6 +138,7 @@
             cursor: pointer;
             box-shadow: 0 4px 15px rgba(230, 46, 45, 0.35);
             transition: all 0.2s;
+            margin-left: 0.3rem;
         }
 
         .nav-cta:hover, .nav-cta.active {
@@ -154,16 +168,17 @@
         .container {
             max-width: 1140px;
             margin: 0 auto;
-            padding: 3rem 1.5rem;
+            padding: 2.5rem 1.5rem;
         }
 
-        /* PODSTRÁNKA 1: ÚVOD (ČISTÝ HERO + VELKÉ TLAČÍTKO) */
+        /* PODSTRÁNKA 1: BOHATÝ ÚVOD (O NÁS + FOTKY + CTA) */
         .hero {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
-            gap: 3rem;
+            gap: 2.5rem;
             align-items: center;
-            min-height: 62vh;
+            padding: 1.5rem 0 3.5rem 0;
+            border-bottom: 1px solid var(--border);
         }
 
         .badge {
@@ -177,22 +192,22 @@
             font-weight: 600;
             letter-spacing: 1px;
             text-transform: uppercase;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.1rem;
         }
 
         .hero h1 {
             font-family: 'Oswald', sans-serif;
-            font-size: clamp(2.6rem, 5vw, 4rem);
+            font-size: clamp(2.5rem, 5vw, 3.9rem);
             line-height: 1.06;
             text-transform: uppercase;
-            margin-bottom: 1.2rem;
+            margin-bottom: 1.1rem;
         }
 
         .hero p {
             color: var(--text-muted);
-            font-size: 1.08rem;
-            margin-bottom: 2rem;
-            max-width: 520px;
+            font-size: 1.06rem;
+            margin-bottom: 1.9rem;
+            max-width: 530px;
         }
 
         .hero-buttons {
@@ -206,10 +221,10 @@
             background: var(--accent);
             color: #fff;
             border: none;
-            padding: 1.15rem 2.3rem;
+            padding: 1.1rem 2.2rem;
             border-radius: 8px;
             font-family: 'Oswald', sans-serif;
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             letter-spacing: 1px;
             text-transform: uppercase;
             cursor: pointer;
@@ -226,10 +241,11 @@
             background: var(--bg-card);
             color: #fff;
             border: 1px solid var(--border);
-            padding: 1.15rem 1.7rem;
+            padding: 1.1rem 1.6rem;
             border-radius: 8px;
             font-weight: 600;
             font-size: 0.95rem;
+            text-decoration: none;
             cursor: pointer;
             transition: background 0.2s;
         }
@@ -238,24 +254,135 @@
             background: var(--bg-card-hover);
         }
 
-        .hero-media {
+        .media-frame {
             background: var(--bg-card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 0.75rem;
-            box-shadow: 0 20px 45px rgba(0,0,0,0.5);
+            padding: 0.7rem;
+            box-shadow: 0 18px 40px rgba(0,0,0,0.45);
         }
 
-        .hero-media img {
+        .media-frame img {
             width: 100%;
-            max-height: 410px;
+            max-height: 390px;
             object-fit: contain;
             background: #050608;
             border-radius: 8px;
             display: block;
         }
 
-        /* Společné nadpisy podstránek */
+        /* Sekce na hlavní straně */
+        .home-section {
+            padding: 3.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .home-section:last-child {
+            border-bottom: none;
+        }
+
+        .section-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2.1rem;
+            text-transform: uppercase;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-lead {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 680px;
+            margin-bottom: 2.2rem;
+        }
+
+        .story-split {
+            display: grid;
+            grid-template-columns: 0.95fr 1.05fr;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .story-points {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .point-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 1.35rem 1.5rem;
+        }
+
+        .point-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.35rem;
+            color: #fff;
+        }
+
+        .point-card p {
+            color: var(--text-muted);
+            font-size: 0.92rem;
+        }
+
+        /* Pás vybraných fotek přímo na úvodní straně */
+        .featured-photos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.25rem;
+            margin-top: 1.5rem;
+        }
+
+        .featured-photo-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.55rem;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .featured-photo-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .featured-photo-item img {
+            width: 100%;
+            height: 230px;
+            object-fit: contain;
+            background: #050608;
+            border-radius: 6px;
+            display: block;
+        }
+
+        /* Spodní CTA banner na úvodní straně */
+        .bottom-cta-box {
+            background: linear-gradient(135deg, #161922 0%, #0e1015 100%);
+            border: 1px solid rgba(230, 46, 45, 0.35);
+            border-radius: 14px;
+            padding: 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        .bottom-cta-box h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 0.3rem;
+        }
+
+        .bottom-cta-box p {
+            color: var(--text-muted);
+            max-width: 560px;
+        }
+
+        /* Společné hlavičky ostatních podstránek */
         .page-header {
             margin-bottom: 2.2rem;
             border-bottom: 1px solid var(--border);
@@ -273,7 +400,7 @@
             font-size: 1rem;
         }
 
-        /* PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY + QR) */
+        /* PODSTRÁNKA 2: PODPOŘIT NÁS (CROWDFUNDING ODMĚNY) */
         .cf-layout {
             display: grid;
             grid-template-columns: 1.35fr 0.65fr;
@@ -425,37 +552,7 @@
             font-size: 0.95rem;
         }
 
-        /* PODSTRÁNKA 3: GALERIE */
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.25rem;
-        }
-
-        .gallery-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 0.6rem;
-            cursor: pointer;
-            transition: transform 0.2s, border-color 0.2s;
-        }
-
-        .gallery-card:hover {
-            transform: translateY(-3px);
-            border-color: var(--accent);
-        }
-
-        .gallery-card img {
-            width: 100%;
-            height: 245px;
-            object-fit: contain;
-            background: #050608;
-            border-radius: 6px;
-            display: block;
-        }
-
-        /* PODSTRÁNKA 4: KONTAKT (S IKONKAMI IG ATD.) */
+        /* PODSTRÁNKA 3: KONTAKT */
         .contact-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -483,15 +580,6 @@
             justify-content: center;
         }
 
-        .contact-card h3 {
-            font-size: 1.2rem;
-        }
-
-        .contact-card p {
-            color: var(--text-muted);
-            font-size: 0.92rem;
-        }
-
         .contact-link {
             color: #fff;
             text-decoration: none;
@@ -505,6 +593,36 @@
 
         .contact-link:hover {
             color: var(--accent);
+        }
+
+        /* PODSTRÁNKA 4: GALERIE (V OUTU) */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .gallery-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 0.6rem;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .gallery-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--accent);
+        }
+
+        .gallery-card img {
+            width: 100%;
+            height: 245px;
+            object-fit: contain;
+            background: #050608;
+            border-radius: 6px;
+            display: block;
         }
 
         /* Lightbox */
@@ -541,7 +659,7 @@
             border: none;
         }
 
-        /* Patička s IG ikonkou */
+        /* Patička s IG ikonkou a odkazem na galerii */
         footer {
             border-top: 1px solid var(--border);
             padding: 1.8rem 1.5rem;
@@ -563,8 +681,9 @@
 
         .social-icons {
             display: flex;
-            gap: 0.8rem;
+            gap: 0.7rem;
             align-items: center;
+            flex-wrap: wrap;
         }
 
         .social-btn {
@@ -579,6 +698,7 @@
             border-radius: 6px;
             font-size: 0.85rem;
             font-weight: 600;
+            cursor: pointer;
             transition: border-color 0.2s, color 0.2s;
         }
 
@@ -598,7 +718,7 @@
         }
 
         @media (max-width: 860px) {
-            .hero, .cf-layout {
+            .hero, .story-split, .cf-layout, .featured-photos {
                 grid-template-columns: 1fr;
             }
             .qr-sidebar {
@@ -612,37 +732,95 @@
 <header>
     <div class="nav-container">
         <div class="brand" onclick="openPage('home')">
-            <div class="brand-title">BOMBARD<span>ÁCI</span></div>
+            <div class="brand-title">BOMBAR<span>ĎÁCI</span></div>
             <div class="brand-sub">Kubíček Motorsport &bull; Studentský závodní tým</div>
         </div>
         <nav class="nav-menu">
-            <button class="nav-link active" id="nav-home" onclick="openPage('home')">Úvod</button>
-            <button class="nav-link" id="nav-gallery" onclick="openPage('gallery')">Galerie</button>
+            <button class="nav-link active" id="nav-home" onclick="openPage('home')">Úvod & O nás</button>
             <button class="nav-link" id="nav-contact" onclick="openPage('contact')">Kontakt</button>
+            <button class="nav-link muted-link" id="nav-gallery" onclick="openPage('gallery')">Galerie</button>
             <button class="nav-cta" id="nav-support" onclick="openPage('support')">Podpořit nás</button>
         </nav>
     </div>
 </header>
 
 <main>
-    <!-- PODSTRÁNKA 1: ČISTÝ ÚVOD -->
+    <!-- PODSTRÁNKA 1: PLNÁ ÚVODNÍ STRÁNKA (HERO + O NÁS + FOTKY + CTA) -->
     <section id="page-home" class="subpage active">
         <div class="container">
+            <!-- Hero -->
             <div class="hero">
                 <div>
                     <span class="badge">Vytrvalostní okruhové závody</span>
                     <h1>Studentský zápal.<br>Skutečný motorsport.</h1>
                     <p>
-                        Jsme tým <strong>Bombardáci</strong> pod hlavičkou <strong>Kubíček Motorsport</strong>. 
-                        Stavíme závodní vůz vlastníma rukama a míříme na vytrvalostní závody. Chceš být u toho, svézt se na okruhu nebo mít své logo na kapotě?
+                        Jsme tým <strong>Bombarďáci</strong> pod hlavičkou <strong>Kubíček Motorsport</strong>. 
+                        Stavíme závodní vůz vlastníma rukama, trávíme noci v dílně a míříme na start vytrvalostních okruhových závodů.
                     </p>
                     <div class="hero-buttons">
                         <button class="btn-hero-main" onclick="openPage('support')">Podpořit nás</button>
-                        <button class="btn-hero-sec" onclick="openPage('gallery')">Galerie týmu</button>
+                        <a href="#o-nas" class="btn-hero-sec">Více o týmu</a>
                     </div>
                 </div>
-                <div class="hero-media">
-                    <img src="1.jpeg" alt="Bombardáci - Kubíček Motorsport">
+                <div class="media-frame">
+                    <img src="1.jpeg" alt="Bombarďáci - Kubíček Motorsport">
+                </div>
+            </div>
+
+            <!-- O nás + fotka z akce -->
+            <div id="o-nas" class="home-section">
+                <h2 class="section-title">Kdo jsou Bombarďáci?</h2>
+                <p class="section-lead">
+                    Žádné velké tovární zázemí ani neomezené rozpočty. Jsme parta studentů a nadšenců, kteří spojili technické znalosti, vlastní nářadí a odhodlání ukázat se na trati.
+                </p>
+
+                <div class="story-split">
+                    <div class="media-frame">
+                        <img src="2.jpeg" alt="Příprava vozu Bombarďáci">
+                    </div>
+                    <div class="story-points">
+                        <div class="point-card">
+                            <h3>Všechno vlastníma rukama</h3>
+                            <p>Od kompletní přípravy auta v dílně přes logistiku až po rychlé pitstopy během závodu – celý tým táhne za jeden provaz.</p>
+                        </div>
+                        <div class="point-card">
+                            <h3>Vytrvalostní okruhové závody</h3>
+                            <p>Jezdíme mnohahodinové závody, kde nerozhoduje jedno rychlé kolo, ale spolehlivost, týmová souhra v boxech a vytrvalost.</p>
+                        </div>
+                        <div class="point-card">
+                            <h3>Otevřená cesta pro fanoušky i partnery</h3>
+                            <p>Každý, kdo nás podpoří, se stává součástí týmu – ať už jménem na karoserii, logem firmy nebo svezením přímo na okruhu.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pár vybraných fotek přímo v příběhu -->
+            <div class="home-section">
+                <h2 class="section-title">Z dílny i z boxové uličky</h2>
+                <p class="section-lead">Pár momentek z naší cesty na okruhy (kliknutím fotku zvětšíš).</p>
+
+                <div class="featured-photos">
+                    <div class="featured-photo-item" onclick="openLightbox('3.jpeg')">
+                        <img src="3.jpeg" alt="Bombarďáci v akci" loading="lazy">
+                    </div>
+                    <div class="featured-photo-item" onclick="openLightbox('4.jpeg')">
+                        <img src="4.jpeg" alt="Zázemí týmu" loading="lazy">
+                    </div>
+                    <div class="featured-photo-item" onclick="openLightbox('5.jpeg')">
+                        <img src="5.jpeg" alt="Na trati" loading="lazy">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Závěrečná výzva k podpoře -->
+            <div class="home-section">
+                <div class="bottom-cta-box">
+                    <div>
+                        <h2>Chceš jet v tom s námi?</h2>
+                        <p>Mrkni na odměny pro fanoušky i firmy – od jména na autě přes VIP vstup do depa až po ostré svezení na okruhu nebo logo 30&times;30 cm.</p>
+                    </div>
+                    <button class="btn-hero-main" onclick="openPage('support')">Vybrat odměnu &rarr;</button>
                 </div>
             </div>
         </div>
@@ -653,8 +831,8 @@
         <div class="container">
             <div class="page-header">
                 <span class="badge">Odměny za podporu týmu</span>
-                <h2>Podpořit nás</h2>
-                <p>Vyber si odměnu, kterou za svůj příspěvek získáš – od jména na kapotě až po ostré svezení na okruhu.</p>
+                <h2>Podpořit tým Bombarďáci</h2>
+                <p>Vyber si konkrétní odměnu za svůj příspěvek – vpravo se ti rovnou vygeneruje QR kód s předvyplněným vzkazem.</p>
             </div>
 
             <div class="cf-layout">
@@ -755,29 +933,7 @@
         </div>
     </section>
 
-    <!-- PODSTRÁNKA 3: GALERIE -->
-    <section id="page-gallery" class="subpage">
-        <div class="container">
-            <div class="page-header">
-                <h2>Galerie</h2>
-                <p>Momentky z dílny, boxové uličky i závodní dráhy. Kliknutím fotografii zvětšíš.</p>
-            </div>
-
-            <div class="gallery-grid">
-                <div class="gallery-card" onclick="openLightbox('1.jpeg')"><img src="1.jpeg" alt="Bombardáci 1" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('2.jpeg')"><img src="2.jpeg" alt="Bombardáci 2" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('3.jpeg')"><img src="3.jpeg" alt="Bombardáci 3" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('4.jpeg')"><img src="4.jpeg" alt="Bombardáci 4" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('5.jpeg')"><img src="5.jpeg" alt="Bombardáci 5" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('6.jpeg')"><img src="6.jpeg" alt="Bombardáci 6" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('7.jpeg')"><img src="7.jpeg" alt="Bombardáci 7" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('8.jpeg')"><img src="8.jpeg" alt="Bombardáci 8" loading="lazy"></div>
-                <div class="gallery-card" onclick="openLightbox('9.jpeg')"><img src="9.jpeg" alt="Bombardáci 9" loading="lazy"></div>
-            </div>
-        </div>
-    </section>
-
-    <!-- PODSTRÁNKA 4: KONTAKT -->
+    <!-- PODSTRÁNKA 3: KONTAKT -->
     <section id="page-contact" class="subpage">
         <div class="container">
             <div class="page-header">
@@ -786,7 +942,6 @@
             </div>
 
             <div class="contact-cards">
-                <!-- Instagram karta -->
                 <div class="contact-card">
                     <div class="icon-circle">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
@@ -798,7 +953,6 @@
                     </a>
                 </div>
 
-                <!-- E-mail karta -->
                 <div class="contact-card">
                     <div class="icon-circle">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
@@ -810,7 +964,6 @@
                     </a>
                 </div>
 
-                <!-- Základna karta -->
                 <div class="contact-card">
                     <div class="icon-circle">
                         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
@@ -824,6 +977,28 @@
             </div>
         </div>
     </section>
+
+    <!-- PODSTRÁNKA 4: KOMPLETNÍ GALERIE (ODSUNUTÁ DO OUTU) -->
+    <section id="page-gallery" class="subpage">
+        <div class="container">
+            <div class="page-header">
+                <h2>Kompletní galerie</h2>
+                <p>Všechny momentky z dílny, boxové uličky i závodní dráhy. Kliknutím fotografii zvětšíš.</p>
+            </div>
+
+            <div class="gallery-grid">
+                <div class="gallery-card" onclick="openLightbox('1.jpeg')"><img src="1.jpeg" alt="Bombarďáci 1" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('2.jpeg')"><img src="2.jpeg" alt="Bombarďáci 2" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('3.jpeg')"><img src="3.jpeg" alt="Bombarďáci 3" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('4.jpeg')"><img src="4.jpeg" alt="Bombarďáci 4" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('5.jpeg')"><img src="5.jpeg" alt="Bombarďáci 5" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('6.jpeg')"><img src="6.jpeg" alt="Bombarďáci 6" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('7.jpeg')"><img src="7.jpeg" alt="Bombarďáci 7" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('8.jpeg')"><img src="8.jpeg" alt="Bombarďáci 8" loading="lazy"></div>
+                <div class="gallery-card" onclick="openLightbox('9.jpeg')"><img src="9.jpeg" alt="Bombarďáci 9" loading="lazy"></div>
+            </div>
+        </div>
+    </section>
 </main>
 
 <!-- LIGHTBOX -->
@@ -834,8 +1009,9 @@
 
 <footer>
     <div class="footer-inner">
-        <div>&copy; 2026 <strong>BOMBARDÁCI</strong> &mdash; Kubíček Motorsport</div>
+        <div>&copy; 2026 <strong>BOMBARĎÁCI</strong> &mdash; Kubíček Motorsport</div>
         <div class="social-icons">
+            <button class="social-btn" onclick="openPage('gallery')">Galerie (9)</button>
             <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                 Instagram
